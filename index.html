@@ -1,0 +1,1583 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Todo comenzó con un encuentro · Camino de Adviento</title>
+<meta name="description" content="Camino de Adviento en cinco estaciones: la historia de Don Bosco y Bartolomé Garelli, nuestro semestre, el Evangelio, tu compromiso y la oración. Pastoral Exalumnal, diciembre de 2026.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='9' y='10' width='6' height='12' rx='1.5' fill='%23F4EFE2'/%3E%3Cpath d='M12 2c2 2.2 2.6 3.8 0 6-2.6-2.2-2-3.8 0-6z' fill='%23E3B341'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://api.fontshare.com">
+<link href="https://api.fontshare.com/v2/css?f[]=boska@400,500,700&f[]=general-sans@400,500,600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0A1424;
+    --surface:#101E33;
+    --surface-2:#16283F;
+    --border:rgba(227,179,65,.16);
+    --border-strong:rgba(227,179,65,.38);
+    --text:#F1ECE1;
+    --muted:#9FAFC7;
+    --gold:#E3B341;
+    --gold-soft:#C9A227;
+    --gold-deep:#8A6A14;
+    --err:#C96A5F;
+    --err-bg:rgba(201,106,95,.12);
+    --ok-bg:rgba(227,179,65,.14);
+    --font-display:'Boska',Georgia,'Times New Roman',serif;
+    --font-body:'General Sans','Helvetica Neue',Helvetica,Arial,sans-serif;
+    --text-xs:13px; --text-sm:15px; --text-base:17px; --text-lg:20px; --text-xl:26px; --text-2xl:40px;
+    --radius:16px; --radius-sm:10px;
+    --shadow:0 18px 50px rgba(2,6,14,.55);
+    --ease:cubic-bezier(.16,1,.3,1);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:var(--font-body);
+    background:radial-gradient(1100px 520px at 50% -8%,rgba(227,179,65,.075),transparent 62%),var(--bg);
+    color:var(--text);
+    font-size:var(--text-base);
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+    min-height:100vh;
+  }
+  ::selection{background:rgba(227,179,65,.35)}
+  button{font-family:inherit;font-size:inherit;cursor:pointer}
+  input,textarea{font-family:inherit;font-size:inherit;color:var(--text)}
+  :focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:4px}
+  a{color:var(--gold)}
+  a:focus-visible{border-radius:4px}
+
+  /* ---------- Barra superior ---------- */
+  #topbar{
+    position:sticky;top:0;z-index:50;
+    display:none;
+    align-items:center;gap:14px;
+    padding:10px 18px;
+    background:rgba(10,20,36,.88);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--border);
+  }
+  #topbar.active{display:flex}
+  .mini-wreath{display:flex;gap:7px;align-items:flex-end;flex:0 0 auto}
+  #station-label{font-size:var(--text-xs);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);line-height:1.35;flex:1;min-width:0}
+  #station-label b{color:var(--gold);font-weight:600;display:block;letter-spacing:.02em;text-transform:none;font-size:var(--text-sm)}
+  #mute-btn{
+    flex:0 0 auto;
+    width:42px;height:42px;border-radius:50%;
+    background:transparent;border:1px solid var(--border-strong);
+    color:var(--gold);display:grid;place-items:center;
+    transition:border-color .2s var(--ease);
+  }
+  #mute-btn:hover{border-color:var(--gold)}
+  #mute-btn svg{width:20px;height:20px}
+  #mute-btn .wave{transition:opacity .2s}
+  #mute-btn.muted .wave{opacity:0}
+  #mute-btn .slash{opacity:0;transition:opacity .2s}
+  #mute-btn.muted .slash{opacity:1}
+
+  /* ---------- Contenido ---------- */
+  main{max-width:660px;margin:0 auto;padding:26px 20px 60px}
+  .screen{display:none;animation:rise .55s var(--ease)}
+  .screen.active{display:block}
+  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+  .card{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    padding:28px 26px;
+    box-shadow:var(--shadow);
+  }
+  @media(max-width:420px){.card{padding:22px 18px}}
+
+  .kicker{
+    font-size:var(--text-xs);letter-spacing:.22em;text-transform:uppercase;
+    color:var(--gold);font-weight:600;margin-bottom:10px;
+  }
+  .st-top{display:flex;gap:16px;align-items:center;margin-bottom:6px}
+  .st-num{
+    flex:0 0 auto;width:54px;height:54px;border-radius:50%;
+    border:1px solid var(--border-strong);
+    display:grid;place-items:center;
+    font-family:var(--font-display);font-size:27px;font-weight:700;color:var(--gold);
+    background:rgba(227,179,65,.06);
+  }
+  .st-top .kicker{margin-bottom:4px}
+  .deepen{
+    margin-top:26px;border:1px solid var(--border);border-radius:var(--radius-sm);
+    background:var(--surface-2);text-align:left;padding:4px 18px 14px;color:var(--text);font-size:var(--text-sm);
+  }
+  .deepen h3{color:var(--gold);font-size:var(--text-sm);font-weight:600;padding:14px 0 2px}
+  .deepen p{margin-top:10px}
+  .deepen ul{margin:10px 0 0 20px}
+  .deepen li{margin-bottom:7px}
+  .deepen b{color:var(--gold)}
+  .dl-buttons{display:flex;gap:11px;flex-wrap:wrap;margin-top:14px}
+  .dl-buttons .btn{min-height:46px;padding:9px 20px;font-size:var(--text-sm);text-decoration:none}
+  h1{font-family:var(--font-display);font-weight:700;font-size:clamp(30px,7.5vw,44px);line-height:1.12;letter-spacing:.005em}
+  h2{font-family:var(--font-display);font-weight:700;font-size:clamp(24px,5.6vw,32px);line-height:1.18;margin-bottom:14px}
+  .lede{color:var(--muted);margin-top:14px}
+
+  /* ---------- Pantalla de título ---------- */
+  #scr-title{text-align:center;padding-top:6px}
+  .hero-wreath{width:min(190px,48vw);margin:0 auto 20px;display:block}
+  .hero-img{
+    width:100%;display:block;border-radius:var(--radius);
+    border:1px solid var(--border-strong);
+    box-shadow:var(--shadow);margin-top:22px;margin-bottom:26px;
+  }
+  .hero-caption{
+    color:var(--muted);font-size:var(--text-xs);letter-spacing:.03em;
+    margin-top:-16px;margin-bottom:26px;
+  }
+  #scr-title .lede{margin:14px auto 0;max-width:46ch;text-align:left}
+  .how{margin:26px auto 0;text-align:left;border:1px dashed var(--border-strong);border-radius:var(--radius-sm);padding:16px 18px;color:var(--muted);font-size:var(--text-sm);max-width:46ch}
+  .how b{color:var(--text);font-weight:600}
+  .actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:28px}
+  .ghost-link{background:none;border:none;color:var(--muted);font-size:var(--text-sm);text-decoration:underline;text-underline-offset:4px;padding:10px 8px}
+  .ghost-link:hover{color:var(--gold)}
+
+  /* ---------- Botones ---------- */
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:9px;
+    min-height:50px;padding:12px 26px;border-radius:12px;border:none;
+    font-weight:600;font-size:var(--text-base);
+    transition:transform .16s var(--ease),filter .16s var(--ease),background .16s var(--ease);
+  }
+  .btn:active{transform:scale(.97)}
+  .btn-primary{background:var(--gold);color:#14202E}
+  .btn-primary:hover{filter:brightness(1.08)}
+  .btn-primary[disabled]{background:#3d4a60;color:#7d8aa2;cursor:not-allowed;filter:none}
+  .btn-secondary{background:transparent;border:1px solid var(--border-strong);color:var(--gold)}
+  .btn-secondary:hover{border-color:var(--gold);background:rgba(227,179,65,.06)}
+  .btn-big{font-size:var(--text-lg);padding:15px 34px}
+
+  /* ---------- Velas ---------- */
+  .candle .flame{opacity:0;transition:opacity .9s var(--ease)}
+  .candle.lit .flame{opacity:1;animation:flicker 2.4s ease-in-out infinite}
+  @keyframes flicker{
+    0%,100%{transform:scale(1,1)}
+    30%{transform:scale(1.07,.93)}
+    60%{transform:scale(.95,1.05)}
+  }
+  .candle .flame{transform-box:fill-box;transform-origin:50% 100%}
+  .ring-a{stroke:#22402F;transition:stroke 1s var(--ease)}
+  .ring-b{stroke:#2C5340;transition:stroke 1s var(--ease)}
+  .ring-mini{stroke:#2C5340;transition:stroke 1s var(--ease)}
+  .ring-a.ring-lit{stroke:#6B520D}
+  .ring-b.ring-lit{stroke:#C9A227}
+  .ring-mini.ring-lit{stroke:#C9A227}
+  .lit-msg{
+    display:none;align-items:center;gap:12px;
+    background:var(--ok-bg);border:1px solid var(--border-strong);
+    border-radius:var(--radius-sm);padding:14px 16px;margin-top:22px;
+  }
+  .lit-msg.show{display:flex;animation:rise .5s var(--ease)}
+  .lit-msg .flame-ico{flex:0 0 auto}
+  .lit-msg p{font-size:var(--text-sm);color:var(--text)}
+  .lit-msg em{font-style:normal;color:var(--gold);font-weight:600}
+
+  /* ---------- Estación 1: quiz ---------- */
+  .quiz-q{margin-top:22px;padding-top:20px;border-top:1px solid var(--border)}
+  .quiz-q:first-of-type{border-top:none;padding-top:0}
+  .quiz-q.locked{opacity:.55;pointer-events:none;filter:saturate(.5)}
+  .q-text{font-weight:600;margin-bottom:13px}
+  .opts{display:grid;gap:10px}
+  .opt{
+    text-align:left;min-height:50px;
+    background:var(--surface-2);color:var(--text);
+    border:1px solid rgba(227,179,65,.12);border-radius:var(--radius-sm);
+    padding:12px 16px;
+    transition:border-color .18s var(--ease),background .18s var(--ease),transform .12s var(--ease);
+  }
+  .opt:hover{border-color:var(--border-strong);background:#1A3050}
+  .opt.correct{border-color:var(--gold);background:var(--ok-bg);box-shadow:0 0 0 1px var(--gold-soft) inset}
+  .opt.wrong{border-color:var(--err);background:var(--err-bg);animation:shake .4s}
+  @keyframes shake{0%,100%{transform:none}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+  .q-fb{display:none;margin-top:13px;padding:13px 16px;border-radius:var(--radius-sm);font-size:var(--text-sm);line-height:1.6}
+  .q-fb.ok{display:block;background:var(--ok-bg);border:1px solid var(--border-strong)}
+  .q-fb.no{display:block;background:var(--err-bg);border:1px solid rgba(201,106,95,.4);color:#EFC9C2}
+  .progress-dots{display:flex;gap:8px;margin-bottom:20px}
+  .progress-dots span{width:9px;height:9px;border-radius:50%;background:#2C3E58;transition:background .3s}
+  .progress-dots span.done{background:var(--gold)}
+
+  /* ---------- Estación 2: palabras ---------- */
+  .month{margin-top:20px;padding:18px;border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--surface-2)}
+  .month h3{font-size:var(--text-base);font-weight:600;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+  .month h3 small{color:var(--muted);font-weight:400;font-size:var(--text-sm)}
+  .month.done{border-color:var(--border-strong)}
+  .chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:13px}
+  .chip{
+    background:transparent;border:1px solid var(--border-strong);
+    color:var(--text);border-radius:999px;padding:9px 17px;font-size:var(--text-sm);
+    transition:background .16s var(--ease),border-color .16s var(--ease),color .16s var(--ease);
+  }
+  .chip:hover{border-color:var(--gold)}
+  .chip.sel{background:var(--gold);border-color:var(--gold);color:#14202E;font-weight:600}
+  .custom-row{display:flex;gap:9px;margin-top:13px}
+  .custom-row input{
+    flex:1;min-width:0;background:#0C1930;border:1px solid rgba(227,179,65,.14);
+    border-radius:999px;padding:10px 18px;color:var(--text);
+  }
+  .custom-row input::placeholder{color:#6B7A94}
+  .custom-row .btn{min-height:46px;padding:9px 20px;border-radius:999px;font-size:var(--text-sm)}
+  .mural{margin-top:26px}
+  .mural h3{font-family:var(--font-display);font-size:var(--text-lg);margin-bottom:12px}
+  .mural-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}
+  .mural-cell{border:1px dashed var(--border-strong);border-radius:var(--radius-sm);padding:12px 10px;text-align:center}
+  .mural-cell small{display:block;color:var(--muted);font-size:var(--text-xs);letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}
+  .mural-cell b{font-family:var(--font-display);font-size:var(--text-lg);color:var(--gold);font-weight:500;overflow-wrap:anywhere}
+
+  /* ---------- Estación 3: Evangelio ---------- */
+  .quote{
+    font-family:var(--font-display);font-size:clamp(19px,4.6vw,23px);line-height:1.55;
+    border-left:3px solid var(--gold-soft);
+    padding:6px 0 6px 20px;margin:24px 0;color:var(--text);font-weight:400;
+  }
+  .quote-ref{color:var(--muted);font-family:var(--font-body);font-size:var(--text-sm);letter-spacing:.1em;text-transform:uppercase}
+  .word-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:6px}
+  @media(max-width:420px){.word-grid{grid-template-columns:1fr}}
+  .word-btn{
+    min-height:54px;background:var(--surface-2);border:1px solid rgba(227,179,65,.12);
+    border-radius:var(--radius-sm);color:var(--gold);
+    font-family:var(--font-display);font-size:var(--text-lg);font-weight:500;
+    padding:10px 14px;
+    transition:border-color .18s var(--ease),background .18s var(--ease);
+  }
+  .word-btn:hover{border-color:var(--border-strong)}
+  .word-btn.sel{border-color:var(--gold);background:var(--ok-bg);box-shadow:0 0 0 1px var(--gold-soft) inset}
+  .reflection{
+    display:none;margin-top:16px;padding:16px 18px;
+    background:rgba(227,179,65,.07);border:1px solid var(--border-strong);
+    border-radius:var(--radius-sm);
+  }
+  .reflection.show{display:block;animation:rise .5s var(--ease)}
+  .reflection p{font-size:var(--text-sm);color:var(--text)}
+  .label-note{margin-top:18px;margin-bottom:8px;font-weight:600;font-size:var(--text-sm)}
+  .privacy-note{display:flex;gap:8px;align-items:flex-start;color:var(--muted);font-size:var(--text-xs);margin-top:9px;line-height:1.5}
+  .privacy-note svg{flex:0 0 auto;margin-top:2px}
+  textarea{
+    width:100%;min-height:96px;resize:vertical;
+    background:#0C1930;border:1px solid rgba(227,179,65,.14);border-radius:var(--radius-sm);
+    padding:13px 16px;line-height:1.6;
+  }
+  textarea::placeholder{color:#6B7A94}
+
+  /* ---------- Estación 4: tarjeta ---------- */
+  .field{margin-top:20px}
+  .field label{display:block;font-weight:600;margin-bottom:9px;font-size:var(--text-sm)}
+  .field input[type=text]{
+    width:100%;background:#0C1930;border:1px solid rgba(227,179,65,.14);
+    border-radius:var(--radius-sm);padding:12px 16px;
+  }
+  .field input::placeholder{color:#6B7A94}
+  .card-preview{
+    margin-top:28px;border-radius:var(--radius);overflow:hidden;
+    border:1px solid var(--border-strong);background:var(--bg);
+    padding:26px 22px;text-align:center;
+  }
+  .card-preview img{width:56px;height:auto;display:block;margin:0 auto 12px;background:#F4EFE2;border-radius:10px;padding:7px}
+  .card-preview h3{font-family:var(--font-display);color:var(--gold);font-size:var(--text-lg);font-weight:700;margin-bottom:2px}
+  .card-preview .cp-sub{font-size:var(--text-xs);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .cp-line{margin-top:16px}
+  .cp-line small{display:block;color:var(--gold-soft);font-size:var(--text-xs);letter-spacing:.06em;margin-bottom:2px}
+  .cp-line b{font-family:var(--font-display);font-weight:500;font-size:var(--text-lg);overflow-wrap:anywhere}
+  .card-actions{display:flex;gap:11px;flex-wrap:wrap;margin-top:18px}
+
+  /* ---------- Estación final ---------- */
+  .final-wreath{width:min(340px,80vw);margin:0 auto 8px;display:block}
+  #scr-5{text-align:center}
+  #scr-5 .quote{border-left:none;padding:20px 4px 0;margin:18px 0 0;font-size:clamp(20px,5vw,26px)}
+  .badge{
+    display:inline-flex;align-items:center;gap:11px;flex-wrap:wrap;justify-content:center;
+    margin-top:26px;padding:13px 24px;border-radius:999px;
+    border:1px solid var(--gold);background:rgba(227,179,65,.1);
+    font-weight:600;color:var(--gold);font-size:var(--text-sm);letter-spacing:.02em;
+  }
+  .avernote{color:var(--muted);font-size:var(--text-sm);margin-top:14px}
+
+  details{
+    margin-top:16px;border:1px solid var(--border);border-radius:var(--radius-sm);
+    background:var(--surface-2);text-align:left;
+  }
+  details summary{
+    cursor:pointer;list-style:none;padding:16px 18px;
+    font-weight:600;font-size:var(--text-sm);color:var(--gold);
+    display:flex;align-items:center;gap:10px;user-select:none;
+  }
+  details summary::-webkit-details-marker{display:none}
+  details summary::after{content:"+";margin-left:auto;font-size:19px;color:var(--muted);font-weight:400}
+  details[open] summary::after{content:"–"}
+  details .details-body{padding:2px 18px 18px;color:var(--text);font-size:var(--text-sm)}
+  details .details-body p{margin-top:10px}
+  details .details-body ul{margin:10px 0 0 20px}
+  details .details-body li{margin-bottom:7px}
+  details .details-body b{color:var(--gold)}
+  .guide-table{width:100%;border-collapse:collapse;margin-top:12px;font-size:var(--text-xs)}
+  .guide-table th,.guide-table td{border:1px solid var(--border);padding:8px 10px;text-align:left;vertical-align:top}
+  .guide-table th{background:rgba(227,179,65,.1);color:var(--gold);font-weight:600}
+  .refs{margin-top:10px;padding-left:18px}
+  .refs li{margin-bottom:6px;overflow-wrap:anywhere}
+
+  .after{margin-top:26px;display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+
+  /* ---------- Toast ---------- */
+  #toast{
+    position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(18px);
+    background:#1B2C48;border:1px solid var(--border-strong);color:var(--text);
+    padding:12px 22px;border-radius:999px;font-size:var(--text-sm);
+    opacity:0;pointer-events:none;transition:opacity .3s var(--ease),transform .3s var(--ease);
+    z-index:99;max-width:88vw;text-align:center;
+  }
+  #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+  footer{
+    max-width:660px;margin:0 auto;padding:0 20px 44px;
+    color:#8493AD;font-size:var(--text-xs);line-height:1.7;text-align:center;
+  }
+  footer hr{border:none;border-top:1px solid var(--border);margin-bottom:16px}
+
+  @media(prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important}
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+
+<!-- Definiciones compartidas de velas -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <radialGradient id="glowG" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFD97A" stop-opacity=".55"/>
+      <stop offset="100%" stop-color="#FFD97A" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="flameG" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFE9A8"/>
+      <stop offset="55%" stop-color="#F2B33D"/>
+      <stop offset="100%" stop-color="#D97B29"/>
+    </linearGradient>
+  </defs>
+</svg>
+
+<header id="topbar">
+  <div class="mini-wreath" id="mini-wreath" aria-hidden="true"></div>
+  <div id="station-label"></div>
+  <button id="mute-btn" aria-label="Silenciar sonido" aria-pressed="false" title="Sonido">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M11 5 6 9H3v6h3l5 4V5z" fill="currentColor" stroke="none"/>
+      <path class="wave" d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12"/>
+      <path class="slash" d="M16 9l5 6M21 9l-5 6"/>
+    </svg>
+  </button>
+</header>
+
+<main>
+
+  <!-- ══════════ PORTADA ══════════ -->
+  <section class="screen" id="scr-title" aria-label="Portada">
+    <div class="hero-wreath" id="hero-wreath"></div>
+    <p class="kicker">Ruta de formación pastoral exalumnal · Adviento 2026</p>
+    <h1>Todo comenzó<br>con un encuentro</h1>
+    <img class="hero-img" src="hero-encuentro.jpg" alt="Pintura que representa el encuentro de Don Bosco con el joven Bartolomé Garelli en la sacristía, iluminada por luz de velas" width="1200" height="800">
+    <p class="hero-caption">Don Bosco encuentra a Bartolomé Garelli en la sacristía de San Francisco de Asís (Turín, 1841)</p>
+    <p class="lede">Turín, 8 de diciembre de 1841, fiesta de la Inmaculada. En la sacristía de San Francisco de Asís, un joven sacerdote defiende de golpes a un muchacho de dieciséis años —huérfano, albañil, sin saber leer— con una frase que lo dice todo: «es mi amigo». Se llamaba Bartolomé Garelli. Aquella tarde, con un Ave María por todo programa, comenzó la obra de Don Bosco: el Oratorio, miles de jóvenes acompañados, la familia salesiana que hoy nos alcanza a nosotros.</p>
+    <p class="lede">Ciento ochenta y cinco años después, en la víspera de aquella fiesta, te invitamos a recorrer un camino de Adviento en cinco estaciones: mirar la realidad como Don Bosco, agradecer el semestre, escuchar el Evangelio, elegir un compromiso y rezar. Como María, que se puso en camino aprisa hacia su prima Isabel, este Adviento puede ser la ocasión de un encuentro que cambie algo: en ti y en alguien que te espera.</p>
+    <div class="how">
+      <b>Cómo se recorre:</b> la primera estación forma la corona y las cuatro siguientes encienden, una a una, sus velas. Son unos diez minutos, a tu ritmo, y funciona bien desde el celular. Las comunidades locales pueden realizar su propio encuentro presencial con la guía descargable.
+    </div>
+    <div class="actions">
+      <button class="btn btn-primary btn-big" id="start-btn">Comenzar el camino</button>
+    </div>
+    <button class="ghost-link" id="guide-link">Guía para el encuentro virtual (facilitadores)</button>
+    <button class="ghost-link" id="deep-link">Para profundizar</button>
+  </section>
+
+  <!-- ══════════ ESTACIÓN 1 ══════════ -->
+  <section class="screen" id="scr-1" aria-label="Estación 1, El encuentro">
+    <div class="card">
+      <div class="st-top"><span class="st-num" aria-hidden="true">1</span><div><p class="kicker">Estación 1 · El encuentro</p><h2 style="margin-bottom:0">Las pistas de la sacristía</h2></div></div>
+      <p class="lede">Turín, 8 de diciembre de 1841, fiesta de la Inmaculada. En la sacristía de la iglesia de San Francisco de Asís ocurre algo pequeño que cambiará la vida de miles de jóvenes. Don Bosco miraba la realidad y estaba atento a lo que ocurría a su alrededor; por eso lo vio. Resuelve las tres pistas para reconocer la escena: al hacerlo, quedará formada la corona que nos acompañará todo el camino.</p>
+      <div class="progress-dots" id="quiz-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+      <div id="quiz"></div>
+      <div class="lit-msg" id="lit-1">
+        <svg class="flame-ico" width="22" height="30" viewBox="0 0 24 34" aria-hidden="true"><path d="M12 6c4.4 5 5.6 8.3 0 13-5.6-4.7-4.4-8 0-13z" fill="url(#flameG)"/><rect x="8.5" y="18" width="7" height="14" rx="1.6" fill="#F4EFE2"/></svg>
+        <p>La <em>corona está formada</em>. Comienza el Adviento: en cada estación iremos encendiendo una de sus cuatro velas.</p>
+      </div>
+      <div class="after" id="next-1" hidden>
+        <button class="btn btn-primary" data-go="2">Siguiente estación</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ ESTACIÓN 2 ══════════ -->
+  <section class="screen" id="scr-2" aria-label="Estación 2, Nuestro semestre">
+    <div class="card">
+      <div class="st-top"><span class="st-num" aria-hidden="true">2</span><div><p class="kicker">Estación 2 · Nuestro semestre</p><h2 style="margin-bottom:0">Una palabra por mes</h2></div></div>
+      <p class="lede">Antes de mirar adelante, agradecer lo caminado. Este semestre dejó huellas: la memoria agradecida de agosto, la ciudadanía de septiembre, el proyecto de vida de octubre, la fe cotidiana de noviembre. Elegir una palabra por mes es una manera sencilla —y poderosa— de reconocer lo que Dios fue haciendo en medio de lo ordinario. Si estamos en el encuentro virtual, escríbela también en el chat.</p>
+      <div id="months"></div>
+      <div class="mural" id="mural" hidden>
+        <h3>Tu mural del semestre</h3>
+        <div class="mural-grid" id="mural-grid"></div>
+        <p class="lede" style="margin-top:14px;font-size:var(--text-sm)">Estas cuatro palabras son tu memoria agradecida del semestre. Guárdalas: servirán en la conversación final del encuentro.</p>
+      </div>
+      <div class="lit-msg" id="lit-2">
+        <svg class="flame-ico" width="22" height="30" viewBox="0 0 24 34" aria-hidden="true"><path d="M12 6c4.4 5 5.6 8.3 0 13-5.6-4.7-4.4-8 0-13z" fill="url(#flameG)"/><rect x="8.5" y="18" width="7" height="14" rx="1.6" fill="#F4EFE2"/></svg>
+        <p>Has encendido la <em>primera vela</em>. La memoria agradecida es el primer paso de todo camino.</p>
+      </div>
+      <div class="after" id="next-2" hidden>
+        <button class="btn btn-primary" data-go="3">Siguiente estación</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ ESTACIÓN 3 ══════════ -->
+  <section class="screen" id="scr-3" aria-label="Estación 3, El Evangelio">
+    <div class="card">
+      <div class="st-top"><span class="st-num" aria-hidden="true">3</span><div><p class="kicker">Estación 3 · El Evangelio</p><h2 style="margin-bottom:0">Una palabra que resuena</h2></div></div>
+      <p class="lede">Esta es la estación central del camino. El Evangelio de la Visitación muestra a María haciendo lo mismo que Don Bosco en la sacristía: escuchar, decidirse y salir al encuentro. Su «hágase» se convirtió en prisa, camino y montaña. Leemos despacio su palabra y nos preguntamos cuál de ellas resuena hoy en nuestra vida.</p>
+      <blockquote class="quote">
+        «Entonces María dijo: “Hágase en mí según tu palabra”. Y el ángel la dejó. Por aquellos días, María se puso en camino y fue aprisa a la montaña, a una ciudad de Judá.»
+        <span class="quote-ref" style="display:block;margin-top:10px">Lucas 1, 38-39</span>
+      </blockquote>
+      <p class="label-note" style="margin-top:0">Lee despacio. ¿Qué palabra resuena hoy en ti?</p>
+      <div class="word-grid" id="word-grid"></div>
+      <div class="reflection" id="reflection" aria-live="polite"></div>
+      <p class="label-note" id="heart-label">Si quieres, en una frase: ¿qué momento de este semestre te hizo «arder el corazón»?</p>
+      <textarea id="heart-text" maxlength="240" placeholder="Escribe solo para ti…" aria-labelledby="heart-label"></textarea>
+      <div class="privacy-note">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#9FAFC7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+        <span>Lo que escribas se queda en tu dispositivo. No se envía a ningún lugar y desaparece al cerrar la página.</span>
+      </div>
+      <div class="lit-msg" id="lit-3">
+        <svg class="flame-ico" width="22" height="30" viewBox="0 0 24 34" aria-hidden="true"><path d="M12 6c4.4 5 5.6 8.3 0 13-5.6-4.7-4.4-8 0-13z" fill="url(#flameG)"/><rect x="8.5" y="18" width="7" height="14" rx="1.6" fill="#F4EFE2"/></svg>
+        <p>Has encendido la <em>segunda vela</em>. La Palabra se hace camino cuando alguien la pone en marcha.</p>
+      </div>
+      <div class="after" id="next-3" hidden>
+        <button class="btn btn-primary" data-go="4">Siguiente estación</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ ESTACIÓN 4 ══════════ -->
+  <section class="screen" id="scr-4" aria-label="Estación 4, Tu compromiso">
+    <div class="card">
+      <div class="st-top"><span class="st-num" aria-hidden="true">4</span><div><p class="kicker">Estación 4 · Tu compromiso</p><h2 style="margin-bottom:0">Tu Garelli</h2></div></div>
+      <p class="lede">Don Bosco miró la realidad y estuvo atento a lo que ocurría; así se encontró con Bartolomé Garelli. Aquel hecho fundacional es también para nosotros un verdadero horizonte interpelador. El Adviento, además, es un tiempo de gracia para crecer, para dejarnos sorprender por Dios y para preparar la Navidad con algo más que el ajetreo: prepararla con un encuentro.</p>
+      <p class="lede" style="margin-top:12px">Por eso vale la pena que cada uno se pregunte:</p>
+      <blockquote class="quote" style="margin-top:10px;margin-bottom:0">
+        ¿Quién es tu Garelli hoy? ¿Con quién te has encontrado que, de algún modo, te necesita, te interpela o te incomoda, y te obliga a salir de la zona de confort?
+      </blockquote>
+      <p class="lede" style="margin-top:16px">Responde con un compromiso concreto: al finalizar podrás descargarlo como tarjeta para compartir o guardar.</p>
+
+      <div class="field">
+        <label for="g-name">Esta Navidad, mi «Garelli» es…</label>
+        <input type="text" id="g-name" maxlength="90" placeholder="Alguien que está solo, alejado o comenzando su camino…">
+      </div>
+
+      <div class="field">
+        <label for="g-gesto">Me voy a acercar mediante…</label>
+        <input type="text" id="g-gesto" maxlength="90" placeholder="Una llamada, una visita, un café…">
+        <div class="chips" id="gesto-chips" style="margin-top:11px"></div>
+      </div>
+
+      <div class="card-preview" id="card-preview">
+        <img src="logo.png" alt="Logo Pastoral Exalumnal" width="56" height="55">
+        <h3>Todo comenzó con un encuentro</h3>
+        <p class="cp-sub">Mi compromiso de Adviento</p>
+        <div class="cp-line"><small>Esta Navidad, mi «Garelli» es…</small><b id="cp-name">—</b></div>
+        <div class="cp-line"><small>Me voy a acercar mediante…</small><b id="cp-gesto">—</b></div>
+      </div>
+
+      <div class="card-actions">
+        <button class="btn btn-secondary" id="download-btn">Descargar tarjeta</button>
+        <button class="btn btn-secondary" id="copy-btn">Copiar texto</button>
+      </div>
+
+      <div class="privacy-note">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#9FAFC7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+        <span>Lo que escribas no sale de tu dispositivo. La tarjeta se genera en tu propio navegador.</span>
+      </div>
+
+      <div class="lit-msg" id="lit-4">
+        <svg class="flame-ico" width="22" height="30" viewBox="0 0 24 34" aria-hidden="true"><path d="M12 6c4.4 5 5.6 8.3 0 13-5.6-4.7-4.4-8 0-13z" fill="url(#flameG)"/><rect x="8.5" y="18" width="7" height="14" rx="1.6" fill="#F4EFE2"/></svg>
+        <p>Has encendido la <em>tercera vela</em>. Antes de seguir: ¿qué gesto posible hacia jóvenes puede nacer en tu centro para 2027? Recuérdalo para la conversación final.</p>
+      </div>
+      <div class="after" id="next-4" hidden>
+        <button class="btn btn-primary" data-go="5">Encender la última vela</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ ESTACIÓN 5 · FINAL ══════════ -->
+  <section class="screen" id="scr-5" aria-label="Estación 5, La oración">
+    <div class="card">
+      <div class="st-top" style="justify-content:center"><span class="st-num" aria-hidden="true">5</span><div><p class="kicker">Estación 5 · La oración</p><h2 style="margin-bottom:0">Cuatro velas encendidas</h2></div></div>
+      <div class="final-wreath" id="final-wreath" role="img" aria-label="Corona de Adviento con las cuatro velas encendidas"></div>
+      <blockquote class="quote">
+        «María, Madre de Don Bosco: en la víspera de la Inmaculada te pedimos por los Garelli de hoy, los jóvenes solos, migrantes y sin respuestas. Como tú, queremos ponernos en camino hacia alguien esta Navidad. Acompáñanos mientras preparamos el centenario de tu Obra. Amén.»
+      </blockquote>
+      <p class="avernote">Si quieres, reza ahora un Ave María por tu Garelli.</p>
+      <div class="badge">Has encendido las cuatro velas — Ser amigo, como Don Bosco</div>
+
+      <div class="after">
+        <button class="btn btn-secondary" id="restart-btn">Recomenzar el camino</button>
+      </div>
+
+      <div class="deepen" id="deepen">
+        <h3>Para profundizar</h3>
+          <p><b>El relato completo.</b> El 8 de diciembre de 1841, fiesta de la Inmaculada, Don Bosco celebraba misa en la iglesia de San Francisco de Asís. El sacristán vio a un muchacho de dieciséis años que se había refugiado en la sacristía y, como no sabía servir la misa, lo echó a golpes. Don Bosco intervino y lo defendió: «es mi amigo». Tras la misa lo interrogó con bondad: se llamaba Bartolomé Garelli, era huérfano, albañil, venido de Asti, y no sabía leer. Don Bosco le ofreció enseñarle el catecismo él mismo. Aquella primera lección comenzó con el Ave María. Tres días después, Garelli volvió con dos compañeros; en pocos meses, el Oratorio reunía a cientos de muchachos. El nombre del primero de la lista era también el del último de todos.</p>
+          <ul>
+            <li><b>Primera idea:</b> la obra de Don Bosco no nació de un programa, sino de un encuentro personal. El sistema salesiano entero cabe en aquella sacristía.</li>
+            <li><b>Segunda idea:</b> nuestro semestre también se sostuvo en encuentros pequeños: la memoria agradecida de agosto, la ciudadanía de septiembre, el proyecto de octubre, la cotidianidad de noviembre.</li>
+            <li><b>Tercera idea:</b> la semilla para 2027: cada centro puede elegir un «gesto posible» hacia jóvenes —visita, acompañamiento, invitación— y contarlo en los encuentros del próximo año, de camino al centenario.</li>
+          </ul>
+          <p><b>Referencias</b></p>
+          <ul class="refs">
+            <li><a href="https://www.donbosco.press/es/santisima-virgen-maria/aquella-ave-maria-de-don-bosco/" target="_blank" rel="noopener">Don Bosco Press — Aquella Ave María de Don Bosco</a></li>
+            <li><a href="https://www.salesianos.edu/8-de-diciembre-de-1841-don-bosco-conoce-a-garelli/" target="_blank" rel="noopener">Salesianos — 8 de diciembre de 1841: Don Bosco conoce a Garelli</a></li>
+            <li><a href="https://www.boletinsalesiano.info/bsnews/51-parabolica/12472-rmg-la-fiesta-que-dio-origen-al-oratorio-y-a-la-mision-salesiana" target="_blank" rel="noopener">Boletín Salesiano — La fiesta que dio origen al Oratorio y a la misión salesiana</a></li>
+          </ul>
+      </div>
+
+      <details id="det-guide">
+        <summary>Guía para el encuentro (60 minutos) · descargable</summary>
+        <div class="details-body">
+          <p>Este sitio acompaña el encuentro del <b>lunes 7 de diciembre, 20:00 h</b>. En el encuentro virtual hay dos modos de uso: el facilitador comparte pantalla y conduce, o los participantes abren el enlace en su propio dispositivo y avanzan juntos. El camino autoguiado toma unos diez minutos, así que también puede enviarse después a quienes no asistieron.</p>
+          <p>También es un apoyo para que cada comunidad local realice su propio encuentro presencial: la guía en PDF incluye la pauta completa y la presentación en PPT puede proyectarse o adaptarse en la reunión del centro.</p>
+          <div class="dl-buttons">
+            <a class="btn btn-secondary" href="guia-camino-adviento.pdf" target="_blank" rel="noopener">Descargar guía (PDF)</a>
+            <a class="btn btn-secondary" href="presentacion-camino-adviento.pptx" target="_blank" rel="noopener">Descargar presentación (PPT)</a>
+          </div>
+          <table class="guide-table">
+            <tr><th>Momento</th><th>Tiempo</th><th>Cómo usar el sitio</th></tr>
+            <tr><td>Bienvenida y encuadre</td><td>5’</td><td>Portada: presentar la corona con las velas apagadas</td></tr>
+            <tr><td>Oración inicial</td><td>3’</td><td>Ave María pidiendo por los Garelli de hoy</td></tr>
+            <tr><td>Hecho de vida</td><td>6’</td><td>Estación 1 en pantalla: resolver las pistas juntos</td></tr>
+            <tr><td>Reconocer</td><td>10’</td><td>Estación 2: cada uno elige su palabra y la escribe en el chat</td></tr>
+            <tr><td>Interpretar</td><td>10’</td><td>Estación 3: leer el Evangelio y compartir la palabra que resuena</td></tr>
+            <tr><td>Elegir</td><td>10’</td><td>Estación 4: escribir el propio Garelli; quien quiera descarga su tarjeta</td></tr>
+            <tr><td>Evaluar y proyectar</td><td>11’</td><td>Las tres preguntas de evaluación + semilla por centro para 2027</td></tr>
+            <tr><td>Oración final</td><td>5’</td><td>Estación 5: las cuatro velas encendidas y la oración</td></tr>
+          </table>
+          <p>Para saltar directo a una estación durante el encuentro, agrega al enlace <b>#1</b>, <b>#2</b>, <b>#3</b>, <b>#4</b> o <b>#5</b> (por ejemplo, para la oración final).</p>
+        </div>
+      </details>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <hr>
+  Pastoral Exalumnal · Federación de Exalumnos Salesianos de Chile<br>
+  Subsidio formativo, elaborado por FAD
+</footer>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- Estado (solo en memoria) ---------- */
+  var state = {
+    ring:false,
+    lit:[false,false,false,false],
+    words:{ago:"",sep:"",oct:"",nov:""},
+    resWord:null,
+    quiz:[false,false,false],
+    garelli:"", gesto:""
+  };
+  var SCREENS = ["scr-title","scr-1","scr-2","scr-3","scr-4","scr-5"];
+  var LABELS = [
+    "Portada",
+    "Estación 1 de 5 · El encuentro",
+    "Estación 2 de 5 · Nuestro semestre",
+    "Estación 3 de 5 · El Evangelio",
+    "Estación 4 de 5 · Tu compromiso",
+    "Estación 5 de 5 · La oración"
+  ];
+
+  /* ---------- Utilidades ---------- */
+  function $(id){ return document.getElementById(id); }
+  function toast(msg){
+    var t=$("toast"); t.textContent=msg; t.classList.add("show");
+    clearTimeout(t._tm); t._tm=setTimeout(function(){ t.classList.remove("show"); },2600);
+  }
+
+  /* ---------- Audio (campanita suave al encender vela) ---------- */
+  var audioCtx=null, muted=false;
+  var NOTES=[392.00,440.00,493.88,587.33,659.25];
+  function ensureCtx(){
+    if(!audioCtx){
+      try{ audioCtx=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){ audioCtx=null; }
+    }
+    if(audioCtx && audioCtx.state==="suspended"){ audioCtx.resume(); }
+    return audioCtx;
+  }
+  function chime(i){
+    if(muted) return;
+    var ctx=ensureCtx(); if(!ctx) return;
+    try{
+      var t=ctx.currentTime;
+      var o=ctx.createOscillator(), g=ctx.createGain();
+      o.type="sine"; o.frequency.value=NOTES[i]||440;
+      g.gain.setValueAtTime(0.0001,t);
+      g.gain.exponentialRampToValueAtTime(0.09,t+0.03);
+      g.gain.exponentialRampToValueAtTime(0.0001,t+1.4);
+      var o2=ctx.createOscillator(), g2=ctx.createGain();
+      o2.type="sine"; o2.frequency.value=(NOTES[i]||440)*2.01;
+      g2.gain.setValueAtTime(0.0001,t);
+      g2.gain.exponentialRampToValueAtTime(0.025,t+0.03);
+      g2.gain.exponentialRampToValueAtTime(0.0001,t+0.9);
+      o.connect(g).connect(ctx.destination);
+      o2.connect(g2).connect(ctx.destination);
+      o.start(t); o.stop(t+1.5); o2.start(t); o2.stop(t+1.0);
+    }catch(e){}
+  }
+  $("mute-btn").addEventListener("click",function(){
+    muted=!muted;
+    this.classList.toggle("muted",muted);
+    this.setAttribute("aria-pressed",String(muted));
+    this.setAttribute("aria-label",muted?"Activar sonido":"Silenciar sonido");
+  });
+
+  /* ---------- Velas SVG ---------- */
+  function candleMarkup(x,y,h,w){
+    w=w||10;
+    var hw=w/2;
+    return '<g class="candle" data-candle>'
+      +'<ellipse cx="'+x+'" cy="'+(y+2)+'" rx="'+(hw+5)+'" ry="3" fill="rgba(227,179,65,.10)"/>'
+      +'<rect x="'+(x-hw)+'" y="'+(y-h)+'" width="'+w+'" height="'+h+'" rx="2" fill="#F4EFE2"/>'
+      +'<rect x="'+(x-hw)+'" y="'+(y-h)+'" width="'+w+'" height="3" rx="1.5" fill="#E2DAC8"/>'
+      +'<line x1="'+x+'" y1="'+(y-h)+'" x2="'+x+'" y2="'+(y-h-4)+'" stroke="#B39A5E" stroke-width="1.5"/>'
+      +'<g class="flame">'
+      +'<circle cx="'+x+'" cy="'+(y-h-12)+'" r="16" fill="url(#glowG)"/>'
+      +'<path d="M'+x+' '+(y-h-24)+' c'+(hw*0.9)+' '+(4.5)+' '+(hw*1.05)+' '+(8.5)+' 0 '+(13.5)+' c-'+(hw*1.05)+' -5 -'+(hw*0.9)+' -9 0 -13.5z" fill="url(#flameG)"/>'
+      +'</g></g>';
+  }
+  function miniCandleMarkup(){
+    return '<svg width="17" height="34" viewBox="0 0 17 34" aria-hidden="true">'
+      +'<g class="candle" data-candle>'
+      +'<rect x="5.5" y="16" width="6" height="17" rx="1.4" fill="#F4EFE2"/>'
+      +'<line x1="8.5" y1="16" x2="8.5" y2="13.4" stroke="#B39A5E" stroke-width="1.2"/>'
+      +'<g class="flame">'
+      +'<circle cx="8.5" cy="9" r="7.5" fill="url(#glowG)"/>'
+      +'<path d="M8.5 2.5c2.6 2.9 3.1 4.9 0 7.8-3.1-2.9-2.6-4.9 0-7.8z" fill="url(#flameG)"/>'
+      +'</g></g></svg>';
+  }
+  function miniRingMarkup(){
+    return '<svg width="22" height="34" viewBox="0 0 22 34" aria-hidden="true">'
+      +'<circle class="ring-mini" data-ring cx="11" cy="20" r="9" fill="none" stroke-width="4.5"/>'
+      +'<circle class="ring-mini" data-ring cx="11" cy="20" r="9" fill="none" stroke-width="1.5" stroke-dasharray="4 3" opacity=".8"/>'
+      +'</svg>';
+  }
+  function bigWreathMarkup(){
+    var s='<svg viewBox="0 0 260 222" width="100%" role="img" aria-hidden="true">';
+    s+='<circle class="ring-a" data-ring cx="130" cy="130" r="80" fill="none" stroke-width="13"/>';
+    s+='<circle class="ring-b" data-ring cx="130" cy="130" r="80" fill="none" stroke-width="7" stroke-dasharray="26 14" opacity=".7"/>';
+    s+='<ellipse cx="130" cy="211" rx="34" ry="7" fill="#22402F" opacity=".85"/>';
+    s+='<ellipse cx="130" cy="209" rx="22" ry="4.5" fill="#2C5340" opacity=".9"/>';
+    s+=candleMarkup(61,78,26);
+    s+=candleMarkup(103,55,26);
+    s+=candleMarkup(157,55,26);
+    s+=candleMarkup(199,78,26);
+    s+='</svg>';
+    return s;
+  }
+  $("mini-wreath").innerHTML=miniRingMarkup()+[0,1,2,3].map(miniCandleMarkup).join("");
+  $("hero-wreath").innerHTML=bigWreathMarkup();
+  $("final-wreath").innerHTML=bigWreathMarkup();
+
+  function setCandles(){
+    document.querySelectorAll("[data-ring]").forEach(function(r){
+      r.classList.toggle("ring-lit",state.ring);
+    });
+    var groups=document.querySelectorAll("[data-candle]");
+    /* orden: mini (4) + hero (4) + final (4) */
+    var idx=0;
+    for(var scr=0; scr<3; scr++){
+      for(var c=0; c<4; c++){
+        if(groups[idx]){ groups[idx].classList.toggle("lit",state.lit[c]); }
+        idx++;
+      }
+    }
+  }
+
+  function lightCandle(n,msgId,nextId){
+    /* n = 1..4 : vela encendida por las estaciones 2 a 5 */
+    if(state.lit[n-1]) return;
+    state.lit[n-1]=true;
+    setCandles();
+    chime(n);
+    if(msgId) $(msgId).classList.add("show");
+    if(nextId) $(nextId).hidden=false;
+  }
+  function lightRing(msgId,nextId){
+    if(state.ring) return;
+    state.ring=true;
+    setCandles();
+    chime(0);
+    if(msgId) $(msgId).classList.add("show");
+    if(nextId) $(nextId).hidden=false;
+  }
+
+  /* ---------- Navegación ---------- */
+  function go(i,silent){
+    document.querySelectorAll(".screen").forEach(function(s){ s.classList.remove("active"); });
+    var scr=$(SCREENS[i]); if(!scr) return;
+    scr.classList.add("active");
+    var isTitle=(i===0);
+    $("topbar").classList.toggle("active",!isTitle);
+    if(!isTitle){ $("station-label").innerHTML="<b>"+LABELS[i].split(" · ")[1]+"</b>"+LABELS[i].split(" · ")[0]; }
+    if(i>0){
+      state.ring = state.ring || i>=2;
+      for(var c=0;c<=i-3;c++){ state.lit[c]=true; }
+      if(i===5 && !state.lit[3]){ state.lit[3]=true; chime(4); }
+      setCandles();
+    }
+    if(i>0){ try{ history.replaceState(null,"","#"+i); }catch(e){} }
+    window.scrollTo({top:0,behavior:"auto"});
+  }
+
+  document.querySelectorAll("[data-go]").forEach(function(b){
+    b.addEventListener("click",function(){ go(parseInt(b.getAttribute("data-go"),10)); });
+  });
+  $("start-btn").addEventListener("click",function(){ ensureCtx(); go(1); });
+
+  $("guide-link").addEventListener("click",function(){
+    go(5,true);
+    var d=$("det-guide"); if(d && !d.open) d.open=true;
+    setTimeout(function(){ d.scrollIntoView({behavior:"smooth",block:"start"}); },60);
+  });
+
+  $("deep-link").addEventListener("click",function(){
+    go(5,true);
+    setTimeout(function(){ var d=$("deepen"); if(d) d.scrollIntoView({behavior:"smooth",block:"start"}); },60);
+  });
+
+  $("restart-btn").addEventListener("click",function(){
+    state={ring:false,lit:[false,false,false,false],words:{ago:"",sep:"",oct:"",nov:""},resWord:null,quiz:[false,false,false],garelli:"",gesto:""};
+    state.quiz=[false,false,false];
+    buildQuiz(); buildMonths(); buildWords(); updateMural();
+    document.querySelectorAll("#quiz-dots span").forEach(function(d){ d.classList.remove("done"); });
+    $("heart-text").value=""; $("g-name").value=""; $("g-gesto").value="";
+    $("reflection").classList.remove("show"); 
+    document.querySelectorAll(".lit-msg").forEach(function(m){ m.classList.remove("show"); });
+    ["next-1","next-2","next-3","next-4"].forEach(function(id){ $(id).hidden=true; });
+    updateCard();
+    setCandles();
+    go(0,true);
+    toast("Camino recomenzado");
+  });
+
+  /* ---------- Estación 1: quiz ---------- */
+  var QUESTIONS=[
+    {
+      q:"El muchacho que apareció en la sacristía tenía…",
+      opts:["Nueve años","Dieciséis años","Veintiséis años"],
+      correct:1,
+      ok:"Bartolomé Garelli tenía dieciséis años: huérfano, albañil venido de Asti, no sabía leer. El primero de la lista fue también el último de todos.",
+      no:"No exactamente. Pista: era mayor que un niño del catecismo, pero todavía un muchacho. Vuelve a intentarlo."
+    },
+    {
+      q:"Cuando el sacristán lo echaba a golpes, Don Bosco…",
+      opts:["Esperó a que terminara la misa","Le pidió que se fuera de la sacristía","Intervino y lo defendió: «es mi amigo»"],
+      correct:2,
+      ok:"Don Bosco actuó de inmediato y lo defendió. Tras la misa lo buscó, le habló con bondad y le ofreció enseñarle él mismo el catecismo.",
+      no:"Casi. Don Bosco no esperó ni lo dejó ir: se puso de su parte en ese mismo instante. Vuelve a intentarlo."
+    },
+    {
+      q:"La primera lección de catecismo de Garelli comenzó…",
+      opts:["Con los mandamientos","Con el Ave María","Con el Credo"],
+      correct:1,
+      ok:"Esa tarde empezaron por el Ave María. Tres días después, Garelli volvió con dos compañeros; en pocos meses, el Oratorio reunía a cientos de muchachos. Nadie planificó nada: todo comenzó con un encuentro.",
+      no:"No. Empezaron por lo más simple que un muchacho sin formación podía aprender de memoria y llevar en el corazón. Vuelve a intentarlo."
+    }
+  ];
+
+  function buildQuiz(){
+    var host=$("quiz"); host.innerHTML="";
+    QUESTIONS.forEach(function(item,qi){
+      var div=document.createElement("div");
+      div.className="quiz-q"+(qi>0?" locked":"");
+      div.id="qq"+qi;
+      var html='<p class="q-text">'+(qi+1)+'. '+item.q+'</p><div class="opts">';
+      item.opts.forEach(function(o,oi){
+        html+='<button class="opt" data-q="'+qi+'" data-o="'+oi+'">'+o+'</button>';
+      });
+      html+='</div><div class="q-fb" aria-live="polite"></div>';
+      div.innerHTML=html;
+      host.appendChild(div);
+    });
+    host.querySelectorAll(".opt").forEach(function(btn){
+      btn.addEventListener("click",function(){
+        var qi=parseInt(btn.getAttribute("data-q"),10);
+        var oi=parseInt(btn.getAttribute("data-o"),10);
+        var item=QUESTIONS[qi];
+        var fb=btn.closest(".quiz-q").querySelector(".q-fb");
+        if(oi===item.correct){
+          btn.classList.add("correct");
+          btn.closest(".quiz-q").querySelectorAll(".opt").forEach(function(b){ b.disabled=true; });
+          fb.className="q-fb ok"; fb.textContent=item.ok;
+          state.quiz[qi]=true;
+          $("quiz-dots").children[qi].classList.add("done");
+          var next=$("qq"+(qi+1));
+          if(next){ next.classList.remove("locked"); }
+          if(state.quiz[0]&&state.quiz[1]&&state.quiz[2]){
+            setTimeout(function(){ lightRing("lit-1","next-1"); },450);
+          }
+        }else{
+          btn.classList.add("wrong");
+          setTimeout(function(){ btn.classList.remove("wrong"); },500);
+          fb.className="q-fb no"; fb.textContent=item.no;
+        }
+      });
+    });
+  }
+
+  /* ---------- Estación 2: una palabra por mes ---------- */
+  var MONTHS=[
+    {key:"ago",name:"Agosto",theme:"Ese con A y Semana Salesiana",chips:["memoria","gratitud","reencuentro","historia","amistad"]},
+    {key:"sep",name:"Septiembre",theme:"Vivir hoy como honrados ciudadanos",chips:["coherencia","bien común","trabajo","familia","fraternidad"]},
+    {key:"oct",name:"Octubre",theme:"Tú y yo, a medias",chips:["llamada","proyecto","decisiones","legado","rumbo"]},
+    {key:"nov",name:"Noviembre",theme:"¿Cómo estuvo tu día?",chips:["cotidianidad","presencia","pausa","oración","descanso"]}
+  ];
+
+  function buildMonths(){
+    var host=$("months"); host.innerHTML="";
+    MONTHS.forEach(function(m){
+      var div=document.createElement("div");
+      div.className="month"; div.id="month-"+m.key;
+      var html='<h3>'+m.name+' <small>· '+m.theme+'</small></h3><div class="chips">';
+      m.chips.forEach(function(c,i){
+        html+='<button class="chip" data-m="'+m.key+'" data-c="'+i+'">'+c+'</button>';
+      });
+      html+='</div><div class="custom-row">'
+        +'<input type="text" id="in-'+m.key+'" maxlength="24" placeholder="…o escribe tu propia palabra" aria-label="Palabra propia para '+m.name+'">'
+        +'<button class="btn btn-secondary" data-add="'+m.key+'">Añadir</button></div>';
+      div.innerHTML=html;
+      host.appendChild(div);
+    });
+    host.querySelectorAll(".chip").forEach(function(ch){
+      ch.addEventListener("click",function(){
+        selectWord(ch.getAttribute("data-m"),ch.textContent,true);
+      });
+    });
+    host.querySelectorAll("[data-add]").forEach(function(b){
+      b.addEventListener("click",function(){
+        var key=b.getAttribute("data-add");
+        var inp=$("in-"+key);
+        var v=inp.value.trim();
+        if(!v){ inp.focus(); return; }
+        selectWord(key,v,false);
+        inp.value="";
+      });
+    });
+    host.querySelectorAll(".custom-row input").forEach(function(inp){
+      inp.addEventListener("keydown",function(e){
+        if(e.key==="Enter"){
+          e.preventDefault();
+          var v=inp.value.trim();
+          if(v){ selectWord(inp.id.slice(3),v,false); inp.value=""; }
+        }
+      });
+    });
+  }
+
+  function selectWord(key,word,fromChip){
+    state.words[key]=word.toLowerCase();
+    var box=$("month-"+key);
+    box.querySelectorAll(".chip").forEach(function(c){
+      c.classList.toggle("sel",fromChip&&c.textContent===word);
+    });
+    if(!fromChip){
+      box.querySelectorAll(".chip").forEach(function(c){ c.classList.remove("sel"); });
+    }
+    box.classList.add("done");
+    updateMural();
+    var all=MONTHS.every(function(m){ return state.words[m.key]; });
+    if(all){
+      $("mural").hidden=false;
+      setTimeout(function(){ lightCandle(1,"lit-2","next-2"); },400);
+    }
+  }
+
+  function updateMural(){
+    var grid=$("mural-grid"); grid.innerHTML="";
+    MONTHS.forEach(function(m){
+      var cell=document.createElement("div");
+      cell.className="mural-cell";
+      cell.innerHTML="<small>"+m.name+"</small><b>"+(state.words[m.key]||"…")+"</b>";
+      grid.appendChild(cell);
+    });
+  }
+
+  /* ---------- Estación 3: palabra del Evangelio ---------- */
+  var WORDS=[
+    {w:"«Hágase»",r:"Todo comenzó con un «hágase» pequeño: un amigo, una pregunta, un Ave María. La obra de Don Bosco no nació de un programa, sino de un encuentro. Nuestra ruta también se sostiene en gestos pequeños, casi invisibles."},
+    {w:"«se puso en camino»",r:"La fe se hace misión cuando se pone en marcha. Lo recibido este semestre —memoria, coherencia, proyecto, cotidianidad— cobra sentido cuando alguien camina hacia alguien."},
+    {w:"«aprisa»",r:"María no lo dejó para más tarde. A veces el amor se nota en la prontitud: no dejar para enero la visita que puede ser una llamada de diciembre."},
+    {w:"«montaña»",r:"Isabel estaba lejos, en la montaña. Los «Garelli de hoy» también están lejos: solos, migrantes, sin respuestas. Alguien tiene que subir hacia ellos."}
+  ];
+
+  function buildWords(){
+    var host=$("word-grid"); host.innerHTML="";
+    WORDS.forEach(function(item,i){
+      var b=document.createElement("button");
+      b.className="word-btn"; b.textContent=item.w; b.setAttribute("data-i",i);
+      b.addEventListener("click",function(){
+        host.querySelectorAll(".word-btn").forEach(function(x){ x.classList.remove("sel"); });
+        b.classList.add("sel");
+        state.resWord=i;
+        var ref=$("reflection");
+        ref.innerHTML="<p><b style='color:var(--gold);font-family:var(--font-display);font-size:var(--text-lg)'>"+item.w+"</b></p><p style='margin-top:6px'>"+item.r+"</p>";
+        ref.classList.add("show");
+        setTimeout(function(){ lightCandle(2,"lit-3","next-3"); },350);
+      });
+      host.appendChild(b);
+    });
+  }
+
+  /* ---------- Estación 4: tarjeta ---------- */
+  var GESTOS=["una visita","una llamada","una conversación","invitarlo a algo","acompañarlo en oración"];
+  (function(){
+    var host=$("gesto-chips");
+    GESTOS.forEach(function(g){
+      var b=document.createElement("button");
+      b.className="chip"; b.textContent=g;
+      b.addEventListener("click",function(){
+        host.querySelectorAll(".chip").forEach(function(c){ c.classList.remove("sel"); });
+        b.classList.add("sel");
+        $("g-gesto").value=g;
+        updateCard();
+      });
+      host.appendChild(b);
+    });
+  })();
+
+  function updateCard(){
+    var n=$("g-name").value.trim();
+    var g=$("g-gesto").value.trim();
+    $("cp-name").textContent=n||"—";
+    $("cp-gesto").textContent=g||"—";
+    state.garelli=n; state.gesto=g;
+    var canGo=!!g;
+    $("next-4").hidden=!canGo||!state.lit[2];
+  }
+  $("g-name").addEventListener("input",updateCard);
+  $("g-gesto").addEventListener("input",function(){
+    $("gesto-chips").querySelectorAll(".chip").forEach(function(c){ c.classList.remove("sel"); });
+    updateCard();
+  });
+
+  /* Encender la 3ª vela cuando hay gesto escrito */
+  var gestoWatcher=setInterval(function(){
+    if(state.gesto && !state.lit[2]){
+      lightCandle(3,"lit-4","next-4");
+    }
+  },900);
+
+  function wrapText(ctx,text,maxW){
+    var words=String(text||"").split(/\s+/).filter(Boolean);
+    if(!words.length) return [];
+    var lines=[],line=words[0];
+    for(var i=1;i<words.length;i++){
+      var test=line+" "+words[i];
+      if(ctx.measureText(test).width>maxW){ lines.push(line); line=words[i]; }
+      else{ line=test; }
+    }
+    lines.push(line);
+    return lines;
+  }
+
+  function drawCard(cb){
+    var W=1080,H=1350;
+    var cv=document.createElement("canvas"); cv.width=W; cv.height=H;
+    var ctx=cv.getContext("2d");
+    var name=$("g-name").value.trim()||"—";
+    var gesto=$("g-gesto").value.trim()||"—";
+
+    ctx.fillStyle="#0A1424"; ctx.fillRect(0,0,W,H);
+    var vg=ctx.createRadialGradient(W/2,60,40,W/2,60,900);
+    vg.addColorStop(0,"rgba(227,179,65,0.10)"); vg.addColorStop(1,"rgba(227,179,65,0)");
+    ctx.fillStyle=vg; ctx.fillRect(0,0,W,H);
+    ctx.strokeStyle="#C9A227"; ctx.lineWidth=5;
+    roundRect(ctx,42,42,W-84,H-84,26); ctx.stroke();
+    ctx.strokeStyle="rgba(227,179,65,.35)"; ctx.lineWidth=1.5;
+    roundRect(ctx,60,60,W-120,H-120,18); ctx.stroke();
+
+    function finish(logoImg){
+      var y=170;
+      if(logoImg){
+        var lw=150,lh=logoImg.height*(lw/logoImg.width);
+        var pad=26;
+        ctx.fillStyle="#F4EFE2";
+        roundRect(ctx,(W-lw)/2-pad,y,(lw+pad*2),Math.ceil(lh+pad*1.6),18); ctx.fill();
+        ctx.drawImage(logoImg,(W-lw)/2,y+pad*0.8,lw,lh);
+        y+=Math.ceil(lh+pad*1.6)+52;
+      }
+      ctx.textAlign="center";
+      ctx.fillStyle="#E3B341";
+      ctx.font='700 58px "Boska", Georgia, serif';
+      ctx.fillText("Todo comenzó con un encuentro",W/2,y); y+=50;
+      ctx.fillStyle="#9FAFC7";
+      ctx.font='500 27px "General Sans", Helvetica, sans-serif';
+      ctx.fillText("M I   C O M P R O M I S O   D E   A D V I E N T O",W/2,y); y+=120;
+
+      ctx.fillStyle="#C9A227";
+      ctx.font='500 27px "General Sans", Helvetica, sans-serif';
+      ctx.fillText("Esta Navidad, mi «Garelli» es…",W/2,y); y+=16;
+      ctx.fillStyle="#F1ECE1";
+      ctx.font='500 44px "Boska", Georgia, serif';
+      var l1=wrapText(ctx,name,W-260);
+      l1.slice(0,3).forEach(function(l){ y+=60; ctx.fillText(l,W/2,y); });
+      y+=115;
+
+      ctx.fillStyle="#C9A227";
+      ctx.font='500 27px "General Sans", Helvetica, sans-serif';
+      ctx.fillText("Me voy a acercar mediante…",W/2,y); y+=16;
+      ctx.fillStyle="#F1ECE1";
+      ctx.font='500 44px "Boska", Georgia, serif';
+      var l2=wrapText(ctx,gesto,W-260);
+      l2.slice(0,3).forEach(function(l){ y+=60; ctx.fillText(l,W/2,y); });
+      y+=70;
+
+      ctx.fillStyle="#FFD97A";
+      ctx.globalAlpha=.9;
+      ctx.beginPath();
+      ctx.moveTo(W/2,y-26);
+      ctx.bezierCurveTo(W/2+14,y-10,W/2+16,y+2,W/2,y+16);
+      ctx.bezierCurveTo(W/2-16,y+2,W/2-14,y-10,W/2,y-26);
+      ctx.fill();
+      ctx.globalAlpha=1;
+      y+=34;
+
+      ctx.fillStyle="#9FAFC7";
+      ctx.font='400 24px "General Sans", Helvetica, sans-serif';
+      ctx.fillText("Pastoral Exalumnal · Federación de Exalumnos Salesianos de Chile",W/2,H-116);
+      ctx.fillStyle="#8493AD";
+      ctx.font='400 22px "General Sans", Helvetica, sans-serif';
+      ctx.fillText("Camino de Adviento · Diciembre de 2026",W/2,H-80);
+      cb(cv);
+    }
+
+    var img=new Image();
+    img.crossOrigin="anonymous";
+    img.onload=function(){ finish(img); };
+    img.onerror=function(){ finish(null); };
+    img.src="logo.png";
+  }
+
+  function roundRect(ctx,x,y,w,h,r){
+    ctx.beginPath();
+    ctx.moveTo(x+r,y);
+    ctx.arcTo(x+w,y,x+w,y+h,r);
+    ctx.arcTo(x+w,y+h,x,y+h,r);
+    ctx.arcTo(x,y+h,x,y,r);
+    ctx.arcTo(x,y,x+w,y,r);
+    ctx.closePath();
+  }
+
+  $("download-btn").addEventListener("click",function(){
+    if(!cardReady()){ toast("Escribe primero tu compromiso"); return; }
+    var doDraw=function(){
+      drawCard(function(cv){
+        try{
+          var url=cv.toDataURL("image/png");
+          var a=document.createElement("a");
+          a.href=url; a.download="mi-tarjeta-de-adviento.png";
+          document.body.appendChild(a); a.click(); a.remove();
+          toast("Tarjeta descargada");
+        }catch(e){
+          toast("No se pudo generar el archivo; tómale una captura a la tarjeta");
+        }
+      });
+    };
+    if(document.fonts && document.fonts.ready){ document.fonts.ready.then(doDraw); }
+    else{ doDraw(); }
+  });
+
+  function cardReady(){
+    return !!($("g-name").value.trim()||$("g-gesto").value.trim());
+  }
+
+  $("copy-btn").addEventListener("click",function(){
+    if(!cardReady()){ toast("Escribe primero tu compromiso"); return; }
+    var name=$("g-name").value.trim()||"—";
+    var gesto=$("g-gesto").value.trim()||"—";
+    var txt="🕯️ Todo comenzó con un encuentro\nMi compromiso de Adviento\n\nEsta Navidad, mi «Garelli» es… "+name+"\nMe voy a acercar mediante… "+gesto+"\n\nPastoral Exalumnal · Federación de Exalumnos Salesianos de Chile";
+    function fallback(){
+      try{
+        var ta=document.createElement("textarea");
+        ta.value=txt; ta.style.position="fixed"; ta.style.opacity="0";
+        document.body.appendChild(ta); ta.select();
+        var ok=document.execCommand("copy");
+        ta.remove();
+        toast(ok?"Texto copiado":"Selecciona y copia manualmente el texto de la tarjeta");
+      }catch(e){ toast("No se pudo copiar automáticamente"); }
+    }
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(function(){ toast("Texto copiado"); },fallback);
+    }else{ fallback(); }
+  });
+
+  /* ---------- Inicio ---------- */
+  buildQuiz();
+  buildMonths();
+  buildWords();
+  updateMural();
+  setCandles();
+
+  var h=parseInt((location.hash||"").replace("#",""),10);
+  if(h>=1&&h<=5){ go(h,true); } else { go(0,true); }
+
+  window.addEventListener("hashchange",function(){
+    var n=parseInt((location.hash||"").replace("#",""),10);
+    if(n>=1&&n<=5){ go(n,true); }
+  });
+})();
+</script>
+<script data-pplx-inline-edit>
+(function () {
+  if (window === window.top) return;
+
+  const allowedParentOrigins = ["https://www.perplexity.ai","https://perplexity.ai","https://testing.perplexity.ai","https://staging.perplexity.ai","https://*.preview.i.perplexity.ai","http://perplexity.localhost","http://localhost:1420","http://127.0.0.1:1420","http://localhost:3000","http://127.0.0.1:3000","http://localhost:5173","http://127.0.0.1:5173"];
+  const MAX_FONT_BYTES = 500 * 1024;
+  const MAX_TOTAL_FONT_BYTES = 2 * 1024 * 1024;
+  const DEFAULT_LINE_HEIGHT = 16;
+  let scrollForwarding = false;
+  let scrollRaf = 0;
+  let trustedTopOrigin = null;
+
+  // Allow entries like "https://*.preview.i.perplexity.ai" — the wildcard
+  // matches a single DNS label (no dots), so "https://*.foo" cannot stretch
+  // across multiple labels.
+  function matchesAllowedOrigin(origin) {
+    if (!origin) return false;
+    for (const entry of allowedParentOrigins) {
+      if (!entry.includes("*")) {
+        if (entry === origin) return true;
+        continue;
+      }
+      const pattern = new RegExp(
+        "^" +
+          entry.replace(/[.+?^${}()|[\]\\]/g, "\\$&").replace(/\*/g, "[^.]+") +
+          "$",
+      );
+      if (pattern.test(origin)) return true;
+    }
+    return false;
+  }
+
+  // Trust decision: when the sender is same-origin-visible (event.origin is a
+  // real origin like https://www.perplexity.ai) we trust event.origin directly.
+  // When event.origin is "null" (opaque broker srcdoc), we fall back to the
+  // broker's stamped `parentOrigin` to identify the top window. The fallback
+  // is claim-only — we rely on the browser's native `targetOrigin` enforcement
+  // on the response path (see postToTrustedTop) to ensure replies can't be
+  // delivered to anyone but the actual top window of that claimed origin.
+  function getTrustedParentOrigin(event) {
+    const forwardedParentOrigin =
+      typeof event.data.parentOrigin === "string" ? event.data.parentOrigin : null;
+    const parentOrigin = event.origin === "null" ? forwardedParentOrigin : event.origin;
+    return matchesAllowedOrigin(parentOrigin) ? parentOrigin : null;
+  }
+
+  // All responses go to window.top with targetOrigin = the allowlisted origin.
+  // An attacker that iframes us inside their own null-origin broker can claim
+  // any parentOrigin they like, but the browser will drop the reply whenever
+  // the real top's origin doesn't match — so the screenshot never leaves.
+  function postToTrustedTop(message) {
+    if (!trustedTopOrigin) return;
+    try {
+      window.top.postMessage(message, trustedTopOrigin);
+    } catch (_error) {}
+  }
+
+  const PICK_CAPABILITIES = ["pick"];
+  const PICK_CHAIN_LENGTH = 4;
+  const PICK_MAX_TEXT_CHARS = 120;
+  const PICK_MAX_HTML_CHARS = 300;
+
+  function truncate(value, maxChars) {
+    return value.length > maxChars ? value.slice(0, maxChars - 1) + "…" : value;
+  }
+
+  function isPickableElement(element) {
+    return (
+      element instanceof Element &&
+      element !== document.documentElement &&
+      element !== document.body
+    );
+  }
+
+  function resolvePickTarget(x, y) {
+    if (!Number.isFinite(x) || !Number.isFinite(y)) return null;
+    const element = document.elementFromPoint(x, y);
+    return isPickableElement(element) ? element.closest("svg") || element : null;
+  }
+
+  function pickLabel(element) {
+    if (element.id) return element.localName + "#" + element.id;
+    return [element.localName].concat(Array.from(element.classList).slice(0, 2)).join(".");
+  }
+
+  // Only attributes that help find the element in source. data-* values and URL
+  // query strings or fragments can carry tokens.
+  const PICK_ATTRIBUTES = new Set([
+    "id",
+    "class",
+    "name",
+    "type",
+    "role",
+    "alt",
+    "aria-label",
+    "href",
+    "src",
+  ]);
+
+  function pickAttributeValue(attribute) {
+    return attribute.name === "href" || attribute.name === "src"
+      ? attribute.value.split(/[?#]/)[0]
+      : attribute.value;
+  }
+
+  function describePickElement(element) {
+    const chain = [];
+    for (
+      let current = element;
+      isPickableElement(current) && chain.length < PICK_CHAIN_LENGTH;
+      current = current.parentElement
+    ) {
+      chain.unshift(current);
+    }
+    const attributes = Array.from(element.attributes)
+      .filter((attribute) => PICK_ATTRIBUTES.has(attribute.name))
+      .map((attribute) => ` ${attribute.name}="${pickAttributeValue(attribute).replace(/"/g, "&quot;")}"`)
+      .join("");
+    const text = (element.innerText || element.textContent || "").replace(/\s+/g, " ").trim();
+    return {
+      chain: chain.map(pickLabel),
+      html: truncate(`<${element.localName}${attributes}>`, PICK_MAX_HTML_CHARS),
+      text: text ? truncate(text, PICK_MAX_TEXT_CHARS) : undefined,
+    };
+  }
+
+  // Hover asks once per frame, and innerText on a large section forces layout,
+  // so only the rect is re-read while the pointer stays on the same element.
+  // Clicks ask for fresh details since the page may have changed the element.
+  let lastPick = null;
+
+  function describePickTarget(element, fresh) {
+    if (fresh || lastPick?.element !== element) {
+      lastPick = { element, details: describePickElement(element) };
+    }
+    const rect = element.getBoundingClientRect();
+    return {
+      rect: { x: rect.left, y: rect.top, width: rect.width, height: rect.height },
+      ...lastPick.details,
+    };
+  }
+
+  function inlineAll(original, clone) {
+    if (original.nodeType !== 1 || clone.nodeType !== 1) return;
+
+    try {
+      const computedStyle = getComputedStyle(original);
+      // cssText on a computed style is the serialized declaration in modern
+      // Chromium/Safari — a single read beats enumerating ~400 longhand
+      // properties. Firefox returns "" here, so we fall back on empty.
+      const serialized = computedStyle.cssText;
+      if (serialized) {
+        clone.style.cssText = serialized;
+      } else {
+        const parts = new Array(computedStyle.length);
+        for (let index = 0; index < computedStyle.length; index += 1) {
+          const property = computedStyle[index];
+          parts[index] = `${property}:${computedStyle.getPropertyValue(property)};`;
+        }
+        clone.style.cssText = parts.join("");
+      }
+    } catch (_error) {}
+
+    const originalChildren = original.children;
+    const clonedChildren = clone.children;
+    for (
+      let index = 0;
+      index < originalChildren.length && index < clonedChildren.length;
+      index += 1
+    ) {
+      inlineAll(originalChildren[index], clonedChildren[index]);
+    }
+  }
+
+  function extractFontUrl(srcValue) {
+    const matches = [
+      ...srcValue.matchAll(
+        /url\(["']?([^"')]+)["']?\)(?:\s*format\(["']?([^"')]+)["']?\))?/gi,
+      ),
+    ];
+    if (matches.length === 0) return null;
+    const woff2 = matches.find((m) => m[2] && m[2].toLowerCase().includes("woff2"));
+    if (woff2) return woff2[1];
+    const woff = matches.find((m) => m[2] && m[2].toLowerCase().includes("woff"));
+    if (woff) return woff[1];
+    return matches[0][1];
+  }
+
+  // Cache resolved font URL -> data URI across captures. Fonts on a page
+  // essentially never change, and a batch run emits multiple captures back to
+  // back — without this we'd refetch + re-base64 every time.
+  const fontDataUriCache = new Map();
+  const SRC_DECLARATION_RE = /src\s*:\s*[^;}]+/i;
+
+  async function fetchAsDataUri(url) {
+    if (fontDataUriCache.has(url)) return fontDataUriCache.get(url);
+    let dataUri = null;
+    try {
+      const response = await fetch(url, { mode: "cors", credentials: "omit" });
+      if (response.ok) {
+        const blob = await response.blob();
+        if (blob.size <= MAX_FONT_BYTES) {
+          dataUri = await new Promise((resolve) => {
+            const reader = new FileReader();
+            reader.onloadend = () =>
+              resolve(typeof reader.result === "string" ? reader.result : null);
+            reader.onerror = () => resolve(null);
+            reader.readAsDataURL(blob);
+          });
+        }
+      }
+    } catch (_error) {
+      dataUri = null;
+    }
+    fontDataUriCache.set(url, dataUri);
+    return dataUri;
+  }
+
+  function collectFontFaceRuleTexts() {
+    const rules = [];
+    for (const sheet of document.styleSheets) {
+      let cssRules;
+      try {
+        cssRules = sheet.cssRules;
+      } catch (_error) {
+        continue;
+      }
+      if (!cssRules) continue;
+      for (const rule of cssRules) {
+        const cssText = rule.cssText || "";
+        if (cssText.startsWith("@font-face")) rules.push(cssText);
+      }
+    }
+    return rules;
+  }
+
+  async function buildInlinedFontCss() {
+    const ruleTexts = collectFontFaceRuleTexts();
+    if (ruleTexts.length === 0) return null;
+
+    const resolved = ruleTexts.map((cssText) => {
+      if (!SRC_DECLARATION_RE.test(cssText)) return null;
+      const srcMatch = cssText.match(/src\s*:\s*([^;}]+)[;}]/i);
+      if (!srcMatch) return null;
+      const url = extractFontUrl(srcMatch[1]);
+      if (!url) return null;
+      try {
+        return { cssText, url: new URL(url, document.baseURI).href };
+      } catch (_error) {
+        return null;
+      }
+    });
+
+    const dataUris = await Promise.all(
+      resolved.map((entry) => (entry ? fetchAsDataUri(entry.url) : Promise.resolve(null))),
+    );
+
+    const inlined = [];
+    let totalBytes = 0;
+    for (let index = 0; index < resolved.length; index += 1) {
+      const entry = resolved[index];
+      const dataUri = dataUris[index];
+      if (!entry || !dataUri) continue;
+      const approxBytes = dataUri.length * 0.75;
+      if (totalBytes + approxBytes > MAX_TOTAL_FONT_BYTES) break;
+      totalBytes += approxBytes;
+      inlined.push(entry.cssText.replace(SRC_DECLARATION_RE, `src: url("${dataUri}")`));
+    }
+    return inlined.length > 0 ? inlined.join("\n") : null;
+  }
+
+  function stripExternal(clone) {
+    const images = clone.querySelectorAll("img");
+    for (let index = 0; index < images.length; index += 1) {
+      const src = images[index].getAttribute("src");
+      if (src && !src.startsWith("data:")) images[index].removeAttribute("src");
+    }
+
+    const elements = clone.querySelectorAll("*");
+    for (let index = 0; index < elements.length; index += 1) {
+      const style = elements[index].style.cssText;
+      if (style && style.includes("url(")) {
+        elements[index].style.cssText = style.replace(
+          /url\(["']?(?!data:)[^)"']*["']?\)/gi,
+          "none",
+        );
+      }
+    }
+  }
+
+  function emitScroll() {
+    scrollRaf = 0;
+    if (!scrollForwarding) return;
+    postToTrustedTop({
+      type: "INLINE_EDIT_SCROLL",
+      scrollX: window.scrollX,
+      scrollY: window.scrollY,
+      capabilities: PICK_CAPABILITIES,
+    });
+  }
+
+  window.addEventListener(
+    "scroll",
+    function () {
+      if (!scrollForwarding || scrollRaf) return;
+      scrollRaf = requestAnimationFrame(emitScroll);
+    },
+    { passive: true, capture: true },
+  );
+
+  async function handleCaptureRequest(event) {
+    const requestId = event.data.requestId;
+    const scrollX = window.scrollX;
+    const scrollY = window.scrollY;
+    const width = window.innerWidth;
+    const height = window.innerHeight;
+
+    function postResult(dataUrl) {
+      postToTrustedTop({
+        type: "INLINE_EDIT_SCREENSHOT_RESULT",
+        requestId,
+        dataUrl,
+        scrollX,
+        scrollY,
+      });
+    }
+
+    try {
+      // Wait for any pending web fonts to resolve so both inline metrics and
+      // the @font-face inlining below see the same loaded faces.
+      if (document.fonts && document.fonts.ready) {
+        try {
+          await document.fonts.ready;
+        } catch (_error) {}
+      }
+
+      const clone = document.documentElement.cloneNode(true);
+      inlineAll(document.documentElement, clone);
+
+      const removedNodes = clone.querySelectorAll("script,link[rel=\"stylesheet\"],style");
+      for (let index = 0; index < removedNodes.length; index += 1) {
+        removedNodes[index].remove();
+      }
+
+      stripExternal(clone);
+
+      // Re-embed web fonts as data-URI @font-face rules so the SVG rasterizer
+      // can resolve them — external font URLs aren't fetched during
+      // foreignObject rendering, which would otherwise force a fallback face
+      // and change text metrics.
+      const inlinedFontCss = await buildInlinedFontCss();
+      if (inlinedFontCss) {
+        const styleEl = document.createElement("style");
+        styleEl.textContent = inlinedFontCss;
+        const head = clone.querySelector("head");
+        if (head) head.appendChild(styleEl);
+        else clone.insertBefore(styleEl, clone.firstChild);
+      }
+
+      const html = new XMLSerializer().serializeToString(clone);
+      const svg =
+        `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}">` +
+        '<foreignObject width="100%" height="100%">' +
+        `<div xmlns="http://www.w3.org/1999/xhtml" style="width:${width}px;height:${height}px;overflow:hidden">` +
+        `<div style="position:relative;left:-${scrollX}px;top:-${scrollY}px">` +
+        html +
+        "</div></div></foreignObject></svg>";
+      const svgUrl = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+      const image = new Image();
+      image.onload = function () {
+        const canvas = document.createElement("canvas");
+        canvas.width = width;
+        canvas.height = height;
+        canvas.getContext("2d").drawImage(image, 0, 0);
+        postResult(canvas.toDataURL("image/png"));
+      };
+      image.onerror = function () {
+        postResult(null);
+      };
+      image.src = svgUrl;
+    } catch (_error) {
+      postResult(null);
+    }
+  }
+
+  window.addEventListener("message", function (event) {
+    if (!event.data) return;
+    // Only accept messages from the direct parent frame. Blocks sibling /
+    // unrelated-window postMessage senders that could otherwise reach us.
+    if (event.source !== window.parent) return;
+
+    const trustedParentOrigin = getTrustedParentOrigin(event);
+    if (!trustedParentOrigin) return;
+    trustedTopOrigin = trustedParentOrigin;
+
+    if (event.data.type === "INLINE_EDIT_PICK") {
+      const element = resolvePickTarget(event.data.x, event.data.y);
+      postToTrustedTop({
+        type: "INLINE_EDIT_PICK_RESULT",
+        seq: event.data.seq,
+        target: element ? describePickTarget(element, event.data.fresh === true) : null,
+      });
+      return;
+    }
+
+    if (event.data.type === "INLINE_EDIT_SCROLL_START") {
+      scrollForwarding = true;
+      emitScroll();
+      return;
+    }
+
+    if (event.data.type === "INLINE_EDIT_SCROLL_STOP") {
+      scrollForwarding = false;
+      if (scrollRaf) cancelAnimationFrame(scrollRaf);
+      scrollRaf = 0;
+      return;
+    }
+
+    if (event.data.type === "INLINE_EDIT_SCROLL_BY") {
+      const { deltaX, deltaY, deltaMode } = event.data;
+      if (!scrollForwarding || !Number.isFinite(deltaX) || !Number.isFinite(deltaY)) return;
+      if (deltaMode !== 0 && deltaMode !== 1 && deltaMode !== 2) return;
+      const lineHeight =
+        parseFloat(getComputedStyle(document.documentElement).lineHeight) || DEFAULT_LINE_HEIGHT;
+      const scaleX = deltaMode === 1 ? lineHeight : deltaMode === 2 ? window.innerWidth : 1;
+      const scaleY = deltaMode === 1 ? lineHeight : deltaMode === 2 ? window.innerHeight : 1;
+      // The selection overlay receives the wheel event instead of this iframe.
+      // Instant scrolling preserves trackpad deltas even on smooth-scroll sites.
+      window.scrollBy({ left: deltaX * scaleX, top: deltaY * scaleY, behavior: "instant" });
+      emitScroll();
+      return;
+    }
+
+    if (event.data.type !== "INLINE_EDIT_CAPTURE_REQUEST") return;
+
+    handleCaptureRequest(event);
+  });
+})();
+
+</script></body>
+</html>
