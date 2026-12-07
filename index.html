@@ -183,6 +183,24 @@
   .lit-msg p{font-size:var(--text-sm);color:var(--text)}
   .lit-msg em{font-style:normal;color:var(--gold);font-weight:600}
 
+  /* ---------- Reproductor de audio ---------- */
+  .audio-box{
+    margin-top:20px;padding:16px 18px;
+    background:var(--surface-2);border:1px solid var(--border-strong);
+    border-radius:var(--radius-sm);
+  }
+  .audio-box .audio-title{
+    font-size:var(--text-sm);font-weight:600;color:var(--gold);
+    margin-bottom:4px;
+  }
+  .audio-box .audio-sub{
+    font-size:var(--text-xs);color:var(--muted);margin-bottom:12px;
+  }
+  .audio-box audio{
+    width:100%;height:40px;border-radius:999px;outline:none;
+    color-scheme:dark;
+  }
+
   /* ---------- Estación 1: quiz ---------- */
   .quiz-q{margin-top:22px;padding-top:20px;border-top:1px solid var(--border)}
   .quiz-q:first-of-type{border-top:none;padding-top:0}
@@ -414,6 +432,14 @@
     <div class="card">
       <div class="st-top"><span class="st-num" aria-hidden="true">1</span><div><p class="kicker">Estación 1 · El encuentro</p><h2 style="margin-bottom:0">Las pistas de la sacristía</h2></div></div>
       <p class="lede">Turín, 8 de diciembre de 1841. En la sacristía ocurre algo pequeño que cambiará la vida de miles de jóvenes. Don Bosco miraba la realidad; por eso lo vio. Resuelve las tres pistas para reconocer la escena: al hacerlo, quedará formada la corona que nos acompañará todo el camino.</p>
+
+      <div class="audio-box">
+        <p class="audio-title">Al alero de un Ave María</p>
+        <p class="audio-sub">Escucha la canción para entrar en la escena antes o después de resolver las pistas.</p>
+        <audio id="station-audio" controls preload="metadata" src="al-alero-de-un-ave-maria.mp3">
+          Tu navegador no soporta la reproducción de audio.
+        </audio>
+      </div>
       
       <div class="progress-dots" id="quiz-dots" aria-hidden="true" style="margin-top:20px"><span></span><span></span><span></span></div>
       <div id="quiz"></div>
@@ -637,11 +663,13 @@
     muted=!muted;
     this.classList.toggle("muted",muted);
     this.setAttribute("aria-pressed",String(muted));
-    this.setAttribute("aria-label",muted?"Activar sonido de velas":"Silenciar sonido de velas");
+    this.setAttribute("aria-label",muted?"Activar sonido":"Silenciar sonido");
+    var aud=$("station-audio");
+    if(aud){ aud.muted=muted; }
     if(!muted){
       ensureCtx();
       chime(0);
-      toast("Sonido de velas activado");
+      toast("Sonido activado");
     }else{
       toast("Sonido silenciado");
     }
@@ -741,6 +769,9 @@
       setCandles();
     }
     if(i>0){ try{ history.replaceState(null,"","#"+i); }catch(e){} }
+    if(i>0 && window.goatcounter && window.goatcounter.count){
+      try{ window.goatcounter.count({ path: location.pathname + "#estacion-" + i, title: LABELS[i] }); }catch(e){}
+    }
     window.scrollTo({top:0,behavior:"auto"});
   }
 
@@ -1120,5 +1151,6 @@
   });
 })();
 </script>
+<script data-goatcounter="https://profefreddy.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
