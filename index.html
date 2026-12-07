@@ -428,9 +428,9 @@
   </section>
 
   <!-- ══════════ ESTACIÓN 2 ══════════ -->
-  <section class="screen" id="scr-2" aria-label="Estación 2, Nuestro semestre">
+  <section class="screen" id="scr-2" aria-label="Estación 2, Reconocer, Nuestro semestre">
     <div class="card">
-      <div class="st-top"><span class="st-num" aria-hidden="true">2</span><div><p class="kicker">Estación 2 · Nuestro semestre</p><h2 style="margin-bottom:0">Una palabra por mes</h2></div></div>
+      <div class="st-top"><span class="st-num" aria-hidden="true">2</span><div><p class="kicker">Estación 2 · Reconocer · Nuestro semestre</p><h2 style="margin-bottom:0">Una palabra por mes</h2></div></div>
       <p class="lede">Antes de mirar adelante, agradecer lo caminado. Elige aquí abajo una palabra por mes para armar tu "mural" del semestre. Reconocer lo vivido es una manera sencilla de ver cómo Dios nos acompañó en lo ordinario.</p>
       
       <div id="months"></div>
@@ -450,9 +450,9 @@
   </section>
 
   <!-- ══════════ ESTACIÓN 3 ══════════ -->
-  <section class="screen" id="scr-3" aria-label="Estación 3, El Evangelio">
+  <section class="screen" id="scr-3" aria-label="Estación 3, Interpretar, El Evangelio">
     <div class="card">
-      <div class="st-top"><span class="st-num" aria-hidden="true">3</span><div><p class="kicker">Estación 3 · El Evangelio</p><h2 style="margin-bottom:0">Una palabra que resuena</h2></div></div>
+      <div class="st-top"><span class="st-num" aria-hidden="true">3</span><div><p class="kicker">Estación 3 · Interpretar · El Evangelio</p><h2 style="margin-bottom:0">Una palabra que resuena</h2></div></div>
       <p class="lede">El Evangelio de la Visitación muestra a María haciendo lo mismo que Don Bosco en la sacristía: escuchar, decidirse y salir al encuentro.</p>
       <blockquote class="quote">
         «Entonces María dijo: “Hágase en mí según tu palabra”. Y el ángel la dejó. Por aquellos días, María se puso en camino y fue aprisa a la montaña, a una ciudad de Judá.»
@@ -481,9 +481,9 @@
   </section>
 
   <!-- ══════════ ESTACIÓN 4 ══════════ -->
-  <section class="screen" id="scr-4" aria-label="Estación 4, Tu compromiso">
+  <section class="screen" id="scr-4" aria-label="Estación 4, Elegir, Tu compromiso">
     <div class="card">
-      <div class="st-top"><span class="st-num" aria-hidden="true">4</span><div><p class="kicker">Estación 4 · Tu compromiso</p><h2 style="margin-bottom:0">Tu Garelli</h2></div></div>
+      <div class="st-top"><span class="st-num" aria-hidden="true">4</span><div><p class="kicker">Estación 4 · Elegir · Tu compromiso</p><h2 style="margin-bottom:0">Tu Garelli</h2></div></div>
       <p class="lede">Aquel hecho fundacional es también para nosotros un verdadero horizonte interpelador. El Adviento es un tiempo para dejarnos sorprender y preparar la Navidad con un encuentro. Por eso vale la pena preguntarse:</p>
       <blockquote class="quote" style="margin-top:10px;margin-bottom:0">
         ¿Quién es tu Garelli hoy? ¿Con quién te has encontrado que te necesita, te interpela, y te obliga a salir de la zona de confort?
@@ -590,9 +590,9 @@
   var LABELS = [
     "Portada",
     "Estación 1 de 5 · El encuentro",
-    "Estación 2 de 5 · Nuestro semestre",
-    "Estación 3 de 5 · El Evangelio",
-    "Estación 4 de 5 · Tu compromiso",
+    "Estación 2 de 5 · Reconocer",
+    "Estación 3 de 5 · Interpretar",
+    "Estación 4 de 5 · Elegir",
     "Estación 5 de 5 · La oración"
   ];
 
@@ -621,12 +621,12 @@
       var o=ctx.createOscillator(), g=ctx.createGain();
       o.type="sine"; o.frequency.value=NOTES[i]||440;
       g.gain.setValueAtTime(0.0001,t);
-      g.gain.exponentialRampToValueAtTime(0.09,t+0.03);
+      g.gain.exponentialRampToValueAtTime(0.22,t+0.03);
       g.gain.exponentialRampToValueAtTime(0.0001,t+1.4);
       var o2=ctx.createOscillator(), g2=ctx.createGain();
       o2.type="sine"; o2.frequency.value=(NOTES[i]||440)*2.01;
       g2.gain.setValueAtTime(0.0001,t);
-      g2.gain.exponentialRampToValueAtTime(0.025,t+0.03);
+      g2.gain.exponentialRampToValueAtTime(0.06,t+0.03);
       g2.gain.exponentialRampToValueAtTime(0.0001,t+0.9);
       o.connect(g).connect(ctx.destination);
       o2.connect(g2).connect(ctx.destination);
@@ -637,7 +637,14 @@
     muted=!muted;
     this.classList.toggle("muted",muted);
     this.setAttribute("aria-pressed",String(muted));
-    this.setAttribute("aria-label",muted?"Activar sonido":"Silenciar sonido");
+    this.setAttribute("aria-label",muted?"Activar sonido de velas":"Silenciar sonido de velas");
+    if(!muted){
+      ensureCtx();
+      chime(0);
+      toast("Sonido de velas activado");
+    }else{
+      toast("Sonido silenciado");
+    }
   });
 
   /* ---------- Velas SVG ---------- */
