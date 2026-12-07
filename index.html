@@ -62,6 +62,7 @@
   .mini-wreath{display:flex;gap:7px;align-items:flex-end;flex:0 0 auto}
   #station-label{font-size:var(--text-xs);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);line-height:1.35;flex:1;min-width:0}
   #station-label b{color:var(--gold);font-weight:600;display:block;letter-spacing:.02em;text-transform:none;font-size:var(--text-sm)}
+  #back-btn,
   #mute-btn{
     flex:0 0 auto;
     width:42px;height:42px;border-radius:50%;
@@ -69,8 +70,11 @@
     color:var(--gold);display:grid;place-items:center;
     transition:border-color .2s var(--ease);
   }
+  #back-btn:hover,
   #mute-btn:hover{border-color:var(--gold)}
+  #back-btn svg,
   #mute-btn svg{width:20px;height:20px}
+  #back-btn svg{margin-right:2px} /* centrado óptico de la flecha */
   #mute-btn .wave{transition:opacity .2s}
   #mute-btn.muted .wave{opacity:0}
   #mute-btn .slash{opacity:0;transition:opacity .2s}
@@ -104,6 +108,7 @@
     background:rgba(227,179,65,.06);
   }
   .st-top .kicker{margin-bottom:4px}
+  
   .deepen{
     margin-top:26px;border:1px solid var(--border);border-radius:var(--radius-sm);
     background:var(--surface-2);text-align:left;padding:4px 18px 14px;color:var(--text);font-size:var(--text-sm);
@@ -285,7 +290,7 @@
   .cp-line b{font-family:var(--font-display);font-weight:500;font-size:var(--text-lg);overflow-wrap:anywhere}
   .card-actions{display:flex;gap:11px;flex-wrap:wrap;margin-top:18px}
 
-  /* ---------- Estación final ---------- */
+  /* ---------- Estación final y material ---------- */
   .final-wreath{width:min(340px,80vw);margin:0 auto 8px;display:block}
   #scr-5{text-align:center}
   #scr-5 .quote{border-left:none;padding:20px 4px 0;margin:18px 0 0;font-size:clamp(20px,5vw,26px)}
@@ -296,6 +301,13 @@
     font-weight:600;color:var(--gold);font-size:var(--text-sm);letter-spacing:.02em;
   }
   .avernote{color:var(--muted);font-size:var(--text-sm);margin-top:14px}
+  
+  .material-box{
+    margin-top:32px; border:1px solid var(--gold-soft); border-radius:var(--radius);
+    background:rgba(201,162,39,0.05); padding:24px; text-align:left;
+  }
+  .material-box h3{color:var(--gold); font-family:var(--font-display); font-size:var(--text-xl); margin-bottom:8px}
+  .material-box p{color:var(--text); font-size:var(--text-sm); margin-bottom:16px}
 
   details{
     margin-top:16px;border:1px solid var(--border);border-radius:var(--radius-sm);
@@ -362,6 +374,11 @@
 </svg>
 
 <header id="topbar">
+  <button id="back-btn" aria-label="Volver a la estación anterior" title="Volver atrás">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M15 18l-6-6 6-6"/>
+    </svg>
+  </button>
   <div class="mini-wreath" id="mini-wreath" aria-hidden="true"></div>
   <div id="station-label"></div>
   <button id="mute-btn" aria-label="Silenciar sonido" aria-pressed="false" title="Sonido">
@@ -380,8 +397,8 @@
     <div class="hero-wreath" id="hero-wreath"></div>
     <p class="kicker">Ruta de formación pastoral exalumnal · Adviento 2026</p>
     <h1>Todo comenzó<br>con un encuentro</h1>
-    <img class="hero-img" src="hero-encuentro.jpg" alt="Pintura que representa el encuentro de Don Bosco con el joven Bartolomé Garelli en la sacristía, iluminada por luz de velas" width="1200" height="800">
-    <p class="hero-caption">Don Bosco encuentra a Bartolomé Garelli en la sacristía de San Francisco de Asís (Turín, 1841)</p>
+    <img class="hero-img" src="hero-encuentro.jpg" alt="Pintura realista de Don Bosco y Bartolomé Garelli en la sacristía. Ambos mantienen una distancia respetuosa mientras el joven esboza una tímida sonrisa. Sobre la mesa, una corona de Adviento con dos velas encendidas." width="1200" height="800">
+    <p class="hero-caption">Don Bosco encuentra a Bartolomé Garelli (Turín, 1841). Un encuentro real, sin romanticismos, iluminado por el Adviento.</p>
     <p class="lede">Turín, 8 de diciembre de 1841, fiesta de la Inmaculada. En la sacristía de San Francisco de Asís, un joven sacerdote defiende de golpes a un muchacho de dieciséis años —huérfano, albañil, sin saber leer— con una frase que lo dice todo: «es mi amigo». Se llamaba Bartolomé Garelli. Aquella tarde, con un Ave María por todo programa, comenzó la obra de Don Bosco: el Oratorio, miles de jóvenes acompañados, la familia salesiana que hoy nos alcanza a nosotros.</p>
     <p class="lede">Ciento ochenta y cinco años después, en la víspera de aquella fiesta, te invitamos a recorrer un camino de Adviento en cinco estaciones: mirar la realidad como Don Bosco, agradecer el semestre, escuchar el Evangelio, elegir un compromiso y rezar. Como María, que se puso en camino aprisa hacia su prima Isabel, este Adviento puede ser la ocasión de un encuentro que cambie algo: en ti y en alguien que te espera.</p>
     <div class="how">
@@ -390,16 +407,15 @@
     <div class="actions">
       <button class="btn btn-primary btn-big" id="start-btn">Comenzar el camino</button>
     </div>
-    <button class="ghost-link" id="guide-link">Guía para el encuentro virtual (facilitadores)</button>
-    <button class="ghost-link" id="deep-link">Para profundizar</button>
   </section>
 
   <!-- ══════════ ESTACIÓN 1 ══════════ -->
   <section class="screen" id="scr-1" aria-label="Estación 1, El encuentro">
     <div class="card">
       <div class="st-top"><span class="st-num" aria-hidden="true">1</span><div><p class="kicker">Estación 1 · El encuentro</p><h2 style="margin-bottom:0">Las pistas de la sacristía</h2></div></div>
-      <p class="lede">Turín, 8 de diciembre de 1841, fiesta de la Inmaculada. En la sacristía de la iglesia de San Francisco de Asís ocurre algo pequeño que cambiará la vida de miles de jóvenes. Don Bosco miraba la realidad y estaba atento a lo que ocurría a su alrededor; por eso lo vio. Resuelve las tres pistas para reconocer la escena: al hacerlo, quedará formada la corona que nos acompañará todo el camino.</p>
-      <div class="progress-dots" id="quiz-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+      <p class="lede">Turín, 8 de diciembre de 1841. En la sacristía ocurre algo pequeño que cambiará la vida de miles de jóvenes. Don Bosco miraba la realidad; por eso lo vio. Resuelve las tres pistas para reconocer la escena: al hacerlo, quedará formada la corona que nos acompañará todo el camino.</p>
+      
+      <div class="progress-dots" id="quiz-dots" aria-hidden="true" style="margin-top:20px"><span></span><span></span><span></span></div>
       <div id="quiz"></div>
       <div class="lit-msg" id="lit-1">
         <svg class="flame-ico" width="22" height="30" viewBox="0 0 24 34" aria-hidden="true"><path d="M12 6c4.4 5 5.6 8.3 0 13-5.6-4.7-4.4-8 0-13z" fill="url(#flameG)"/><rect x="8.5" y="18" width="7" height="14" rx="1.6" fill="#F4EFE2"/></svg>
@@ -415,12 +431,13 @@
   <section class="screen" id="scr-2" aria-label="Estación 2, Nuestro semestre">
     <div class="card">
       <div class="st-top"><span class="st-num" aria-hidden="true">2</span><div><p class="kicker">Estación 2 · Nuestro semestre</p><h2 style="margin-bottom:0">Una palabra por mes</h2></div></div>
-      <p class="lede">Antes de mirar adelante, agradecer lo caminado. Este semestre dejó huellas: la memoria agradecida de agosto, la ciudadanía de septiembre, el proyecto de vida de octubre, la fe cotidiana de noviembre. Elegir una palabra por mes es una manera sencilla —y poderosa— de reconocer lo que Dios fue haciendo en medio de lo ordinario. Si estamos en el encuentro virtual, escríbela también en el chat.</p>
+      <p class="lede">Antes de mirar adelante, agradecer lo caminado. Elige aquí abajo una palabra por mes para armar tu "mural" del semestre. Reconocer lo vivido es una manera sencilla de ver cómo Dios nos acompañó en lo ordinario.</p>
+      
       <div id="months"></div>
       <div class="mural" id="mural" hidden>
         <h3>Tu mural del semestre</h3>
         <div class="mural-grid" id="mural-grid"></div>
-        <p class="lede" style="margin-top:14px;font-size:var(--text-sm)">Estas cuatro palabras son tu memoria agradecida del semestre. Guárdalas: servirán en la conversación final del encuentro.</p>
+        <p class="lede" style="margin-top:14px;font-size:var(--text-sm)">Estas cuatro palabras son tu memoria agradecida. Guárdalas: servirán en la conversación final.</p>
       </div>
       <div class="lit-msg" id="lit-2">
         <svg class="flame-ico" width="22" height="30" viewBox="0 0 24 34" aria-hidden="true"><path d="M12 6c4.4 5 5.6 8.3 0 13-5.6-4.7-4.4-8 0-13z" fill="url(#flameG)"/><rect x="8.5" y="18" width="7" height="14" rx="1.6" fill="#F4EFE2"/></svg>
@@ -436,15 +453,18 @@
   <section class="screen" id="scr-3" aria-label="Estación 3, El Evangelio">
     <div class="card">
       <div class="st-top"><span class="st-num" aria-hidden="true">3</span><div><p class="kicker">Estación 3 · El Evangelio</p><h2 style="margin-bottom:0">Una palabra que resuena</h2></div></div>
-      <p class="lede">Esta es la estación central del camino. El Evangelio de la Visitación muestra a María haciendo lo mismo que Don Bosco en la sacristía: escuchar, decidirse y salir al encuentro. Su «hágase» se convirtió en prisa, camino y montaña. Leemos despacio su palabra y nos preguntamos cuál de ellas resuena hoy en nuestra vida.</p>
+      <p class="lede">El Evangelio de la Visitación muestra a María haciendo lo mismo que Don Bosco en la sacristía: escuchar, decidirse y salir al encuentro.</p>
       <blockquote class="quote">
         «Entonces María dijo: “Hágase en mí según tu palabra”. Y el ángel la dejó. Por aquellos días, María se puso en camino y fue aprisa a la montaña, a una ciudad de Judá.»
         <span class="quote-ref" style="display:block;margin-top:10px">Lucas 1, 38-39</span>
       </blockquote>
+      
       <p class="label-note" style="margin-top:0">Lee despacio. ¿Qué palabra resuena hoy en ti?</p>
       <div class="word-grid" id="word-grid"></div>
+      
       <div class="reflection" id="reflection" aria-live="polite"></div>
-      <p class="label-note" id="heart-label">Si quieres, en una frase: ¿qué momento de este semestre te hizo «arder el corazón»?</p>
+      
+      <p class="label-note" id="heart-label">Si quieres, reflexiona en silencio (solo para ti): ¿qué momento de este semestre te hizo «arder el corazón»?</p>
       <textarea id="heart-text" maxlength="240" placeholder="Escribe solo para ti…" aria-labelledby="heart-label"></textarea>
       <div class="privacy-note">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#9FAFC7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
@@ -464,12 +484,11 @@
   <section class="screen" id="scr-4" aria-label="Estación 4, Tu compromiso">
     <div class="card">
       <div class="st-top"><span class="st-num" aria-hidden="true">4</span><div><p class="kicker">Estación 4 · Tu compromiso</p><h2 style="margin-bottom:0">Tu Garelli</h2></div></div>
-      <p class="lede">Don Bosco miró la realidad y estuvo atento a lo que ocurría; así se encontró con Bartolomé Garelli. Aquel hecho fundacional es también para nosotros un verdadero horizonte interpelador. El Adviento, además, es un tiempo de gracia para crecer, para dejarnos sorprender por Dios y para preparar la Navidad con algo más que el ajetreo: prepararla con un encuentro.</p>
-      <p class="lede" style="margin-top:12px">Por eso vale la pena que cada uno se pregunte:</p>
+      <p class="lede">Aquel hecho fundacional es también para nosotros un verdadero horizonte interpelador. El Adviento es un tiempo para dejarnos sorprender y preparar la Navidad con un encuentro. Por eso vale la pena preguntarse:</p>
       <blockquote class="quote" style="margin-top:10px;margin-bottom:0">
-        ¿Quién es tu Garelli hoy? ¿Con quién te has encontrado que, de algún modo, te necesita, te interpela o te incomoda, y te obliga a salir de la zona de confort?
+        ¿Quién es tu Garelli hoy? ¿Con quién te has encontrado que te necesita, te interpela, y te obliga a salir de la zona de confort?
       </blockquote>
-      <p class="lede" style="margin-top:16px">Responde con un compromiso concreto: al finalizar podrás descargarlo como tarjeta para compartir o guardar.</p>
+      <p class="lede" style="margin-top:16px">Responde con un compromiso concreto. Al finalizar podrás descargarlo como tarjeta. <b>Este compromiso es íntimo, no pediremos que lo leas en voz alta.</b></p>
 
       <div class="field">
         <label for="g-name">Esta Navidad, mi «Garelli» es…</label>
@@ -502,7 +521,7 @@
 
       <div class="lit-msg" id="lit-4">
         <svg class="flame-ico" width="22" height="30" viewBox="0 0 24 34" aria-hidden="true"><path d="M12 6c4.4 5 5.6 8.3 0 13-5.6-4.7-4.4-8 0-13z" fill="url(#flameG)"/><rect x="8.5" y="18" width="7" height="14" rx="1.6" fill="#F4EFE2"/></svg>
-        <p>Has encendido la <em>tercera vela</em>. Antes de seguir: ¿qué gesto posible hacia jóvenes puede nacer en tu centro para 2027? Recuérdalo para la conversación final.</p>
+        <p>Has encendido la <em>tercera vela</em>.</p>
       </div>
       <div class="after" id="next-4" hidden>
         <button class="btn btn-primary" data-go="5">Encender la última vela</button>
@@ -521,49 +540,25 @@
       <p class="avernote">Si quieres, reza ahora un Ave María por tu Garelli.</p>
       <div class="badge">Has encendido las cuatro velas — Ser amigo, como Don Bosco</div>
 
-      <div class="after">
-        <button class="btn btn-secondary" id="restart-btn">Recomenzar el camino</button>
+      <!-- SECCIÓN MATERIALES DESTACADA PARA EL MODELAJE -->
+      <div class="material-box">
+        <h3>Materiales para tu Centro Local</h3>
+        <p>Esta experiencia virtual puede replicarse presencialmente en tu comunidad. Descarga aquí las guías y la presentación para facilitar el encuentro.</p>
+        <div class="dl-buttons">
+          <a class="btn btn-primary" href="guia-camino-adviento.pdf" target="_blank" rel="noopener">Descargar Guía (PDF)</a>
+          <a class="btn btn-secondary" href="presentacion-camino-adviento.pptx" target="_blank" rel="noopener">Descargar Presentación (PPT)</a>
+        </div>
       </div>
 
       <div class="deepen" id="deepen">
         <h3>Para profundizar</h3>
-          <p><b>El relato completo.</b> El 8 de diciembre de 1841, fiesta de la Inmaculada, Don Bosco celebraba misa en la iglesia de San Francisco de Asís. El sacristán vio a un muchacho de dieciséis años que se había refugiado en la sacristía y, como no sabía servir la misa, lo echó a golpes. Don Bosco intervino y lo defendió: «es mi amigo». Tras la misa lo interrogó con bondad: se llamaba Bartolomé Garelli, era huérfano, albañil, venido de Asti, y no sabía leer. Don Bosco le ofreció enseñarle el catecismo él mismo. Aquella primera lección comenzó con el Ave María. Tres días después, Garelli volvió con dos compañeros; en pocos meses, el Oratorio reunía a cientos de muchachos. El nombre del primero de la lista era también el del último de todos.</p>
+          <p><b>El relato completo.</b> El 8 de diciembre de 1841, Don Bosco celebraba misa. El sacristán vio a un muchacho de 16 años refugiado allí y lo echó a golpes. Don Bosco lo defendió: «es mi amigo». Se llamaba Bartolomé Garelli, era huérfano, albañil y no sabía leer. Don Bosco le ofreció enseñarle catecismo. La primera lección comenzó con el Ave María.</p>
           <ul>
-            <li><b>Primera idea:</b> la obra de Don Bosco no nació de un programa, sino de un encuentro personal. El sistema salesiano entero cabe en aquella sacristía.</li>
-            <li><b>Segunda idea:</b> nuestro semestre también se sostuvo en encuentros pequeños: la memoria agradecida de agosto, la ciudadanía de septiembre, el proyecto de octubre, la cotidianidad de noviembre.</li>
-            <li><b>Tercera idea:</b> la semilla para 2027: cada centro puede elegir un «gesto posible» hacia jóvenes —visita, acompañamiento, invitación— y contarlo en los encuentros del próximo año, de camino al centenario.</li>
-          </ul>
-          <p><b>Referencias</b></p>
-          <ul class="refs">
-            <li><a href="https://www.donbosco.press/es/santisima-virgen-maria/aquella-ave-maria-de-don-bosco/" target="_blank" rel="noopener">Don Bosco Press — Aquella Ave María de Don Bosco</a></li>
-            <li><a href="https://www.salesianos.edu/8-de-diciembre-de-1841-don-bosco-conoce-a-garelli/" target="_blank" rel="noopener">Salesianos — 8 de diciembre de 1841: Don Bosco conoce a Garelli</a></li>
-            <li><a href="https://www.boletinsalesiano.info/bsnews/51-parabolica/12472-rmg-la-fiesta-que-dio-origen-al-oratorio-y-a-la-mision-salesiana" target="_blank" rel="noopener">Boletín Salesiano — La fiesta que dio origen al Oratorio y a la misión salesiana</a></li>
+            <li><b>Primera idea:</b> la obra de Don Bosco no nació de un plan estructurado, sino de un encuentro personal que respondió a la necesidad inmediata.</li>
+            <li><b>Segunda idea:</b> nuestra ruta también se sostiene en gestos pequeños hacia "los Garellis de hoy".</li>
           </ul>
       </div>
 
-      <details id="det-guide">
-        <summary>Guía para el encuentro (60 minutos) · descargable</summary>
-        <div class="details-body">
-          <p>Este sitio acompaña el encuentro del <b>lunes 7 de diciembre, 20:00 h</b>. En el encuentro virtual hay dos modos de uso: el facilitador comparte pantalla y conduce, o los participantes abren el enlace en su propio dispositivo y avanzan juntos. El camino autoguiado toma unos diez minutos, así que también puede enviarse después a quienes no asistieron.</p>
-          <p>También es un apoyo para que cada comunidad local realice su propio encuentro presencial: la guía en PDF incluye la pauta completa y la presentación en PPT puede proyectarse o adaptarse en la reunión del centro.</p>
-          <div class="dl-buttons">
-            <a class="btn btn-secondary" href="guia-camino-adviento.pdf" target="_blank" rel="noopener">Descargar guía (PDF)</a>
-            <a class="btn btn-secondary" href="presentacion-camino-adviento.pptx" target="_blank" rel="noopener">Descargar presentación (PPT)</a>
-          </div>
-          <table class="guide-table">
-            <tr><th>Momento</th><th>Tiempo</th><th>Cómo usar el sitio</th></tr>
-            <tr><td>Bienvenida y encuadre</td><td>5’</td><td>Portada: presentar la corona con las velas apagadas</td></tr>
-            <tr><td>Oración inicial</td><td>3’</td><td>Ave María pidiendo por los Garelli de hoy</td></tr>
-            <tr><td>Hecho de vida</td><td>6’</td><td>Estación 1 en pantalla: resolver las pistas juntos</td></tr>
-            <tr><td>Reconocer</td><td>10’</td><td>Estación 2: cada uno elige su palabra y la escribe en el chat</td></tr>
-            <tr><td>Interpretar</td><td>10’</td><td>Estación 3: leer el Evangelio y compartir la palabra que resuena</td></tr>
-            <tr><td>Elegir</td><td>10’</td><td>Estación 4: escribir el propio Garelli; quien quiera descarga su tarjeta</td></tr>
-            <tr><td>Evaluar y proyectar</td><td>11’</td><td>Las tres preguntas de evaluación + semilla por centro para 2027</td></tr>
-            <tr><td>Oración final</td><td>5’</td><td>Estación 5: las cuatro velas encendidas y la oración</td></tr>
-          </table>
-          <p>Para saltar directo a una estación durante el encuentro, agrega al enlace <b>#1</b>, <b>#2</b>, <b>#3</b>, <b>#4</b> o <b>#5</b> (por ejemplo, para la oración final).</p>
-        </div>
-      </details>
     </div>
   </section>
 
@@ -583,6 +578,7 @@
 
   /* ---------- Estado (solo en memoria) ---------- */
   var state = {
+    current: 0,
     ring:false,
     lit:[false,false,false,false],
     words:{ago:"",sep:"",oct:"",nov:""},
@@ -607,7 +603,7 @@
     clearTimeout(t._tm); t._tm=setTimeout(function(){ t.classList.remove("show"); },2600);
   }
 
-  /* ---------- Audio (campanita suave al encender vela) ---------- */
+  /* ---------- Audio ---------- */
   var audioCtx=null, muted=false;
   var NOTES=[392.00,440.00,493.88,587.33,659.25];
   function ensureCtx(){
@@ -696,7 +692,6 @@
       r.classList.toggle("ring-lit",state.ring);
     });
     var groups=document.querySelectorAll("[data-candle]");
-    /* orden: mini (4) + hero (4) + final (4) */
     var idx=0;
     for(var scr=0; scr<3; scr++){
       for(var c=0; c<4; c++){
@@ -707,7 +702,6 @@
   }
 
   function lightCandle(n,msgId,nextId){
-    /* n = 1..4 : vela encendida por las estaciones 2 a 5 */
     if(state.lit[n-1]) return;
     state.lit[n-1]=true;
     setCandles();
@@ -726,6 +720,7 @@
 
   /* ---------- Navegación ---------- */
   function go(i,silent){
+    state.current = i;
     document.querySelectorAll(".screen").forEach(function(s){ s.classList.remove("active"); });
     var scr=$(SCREENS[i]); if(!scr) return;
     scr.classList.add("active");
@@ -746,31 +741,9 @@
     b.addEventListener("click",function(){ go(parseInt(b.getAttribute("data-go"),10)); });
   });
   $("start-btn").addEventListener("click",function(){ ensureCtx(); go(1); });
-
-  $("guide-link").addEventListener("click",function(){
-    go(5,true);
-    var d=$("det-guide"); if(d && !d.open) d.open=true;
-    setTimeout(function(){ d.scrollIntoView({behavior:"smooth",block:"start"}); },60);
-  });
-
-  $("deep-link").addEventListener("click",function(){
-    go(5,true);
-    setTimeout(function(){ var d=$("deepen"); if(d) d.scrollIntoView({behavior:"smooth",block:"start"}); },60);
-  });
-
-  $("restart-btn").addEventListener("click",function(){
-    state={ring:false,lit:[false,false,false,false],words:{ago:"",sep:"",oct:"",nov:""},resWord:null,quiz:[false,false,false],garelli:"",gesto:""};
-    state.quiz=[false,false,false];
-    buildQuiz(); buildMonths(); buildWords(); updateMural();
-    document.querySelectorAll("#quiz-dots span").forEach(function(d){ d.classList.remove("done"); });
-    $("heart-text").value=""; $("g-name").value=""; $("g-gesto").value="";
-    $("reflection").classList.remove("show"); 
-    document.querySelectorAll(".lit-msg").forEach(function(m){ m.classList.remove("show"); });
-    ["next-1","next-2","next-3","next-4"].forEach(function(id){ $(id).hidden=true; });
-    updateCard();
-    setCandles();
-    go(0,true);
-    toast("Camino recomenzado");
+  
+  $("back-btn").addEventListener("click",function(){
+    if(state.current > 0) { ensureCtx(); go(state.current - 1); }
   });
 
   /* ---------- Estación 1: quiz ---------- */
@@ -779,22 +752,22 @@
       q:"El muchacho que apareció en la sacristía tenía…",
       opts:["Nueve años","Dieciséis años","Veintiséis años"],
       correct:1,
-      ok:"Bartolomé Garelli tenía dieciséis años: huérfano, albañil venido de Asti, no sabía leer. El primero de la lista fue también el último de todos.",
-      no:"No exactamente. Pista: era mayor que un niño del catecismo, pero todavía un muchacho. Vuelve a intentarlo."
+      ok:"Bartolomé Garelli tenía dieciséis años: huérfano, albañil y no sabía leer.",
+      no:"No exactamente. Pista: era un joven muchacho, no un niño. Vuelve a intentarlo."
     },
     {
       q:"Cuando el sacristán lo echaba a golpes, Don Bosco…",
       opts:["Esperó a que terminara la misa","Le pidió que se fuera de la sacristía","Intervino y lo defendió: «es mi amigo»"],
       correct:2,
-      ok:"Don Bosco actuó de inmediato y lo defendió. Tras la misa lo buscó, le habló con bondad y le ofreció enseñarle él mismo el catecismo.",
+      ok:"Don Bosco actuó de inmediato y lo defendió.",
       no:"Casi. Don Bosco no esperó ni lo dejó ir: se puso de su parte en ese mismo instante. Vuelve a intentarlo."
     },
     {
       q:"La primera lección de catecismo de Garelli comenzó…",
       opts:["Con los mandamientos","Con el Ave María","Con el Credo"],
       correct:1,
-      ok:"Esa tarde empezaron por el Ave María. Tres días después, Garelli volvió con dos compañeros; en pocos meses, el Oratorio reunía a cientos de muchachos. Nadie planificó nada: todo comenzó con un encuentro.",
-      no:"No. Empezaron por lo más simple que un muchacho sin formación podía aprender de memoria y llevar en el corazón. Vuelve a intentarlo."
+      ok:"Esa tarde empezaron por el Ave María. Tres días después, Garelli volvió con dos compañeros.",
+      no:"No. Empezaron por lo más simple que un muchacho sin formación podía aprender de memoria."
     }
   ];
 
@@ -840,8 +813,8 @@
 
   /* ---------- Estación 2: una palabra por mes ---------- */
   var MONTHS=[
-    {key:"ago",name:"Agosto",theme:"Ese con A y Semana Salesiana",chips:["memoria","gratitud","reencuentro","historia","amistad"]},
-    {key:"sep",name:"Septiembre",theme:"Vivir hoy como honrados ciudadanos",chips:["coherencia","bien común","trabajo","familia","fraternidad"]},
+    {key:"ago",name:"Agosto",theme:"Ese con A",chips:["memoria","gratitud","reencuentro","historia","amistad"]},
+    {key:"sep",name:"Septiembre",theme:"Honrados ciudadanos",chips:["coherencia","bien común","trabajo","familia","fraternidad"]},
     {key:"oct",name:"Octubre",theme:"Tú y yo, a medias",chips:["llamada","proyecto","decisiones","legado","rumbo"]},
     {key:"nov",name:"Noviembre",theme:"¿Cómo estuvo tu día?",chips:["cotidianidad","presencia","pausa","oración","descanso"]}
   ];
@@ -917,10 +890,10 @@
 
   /* ---------- Estación 3: palabra del Evangelio ---------- */
   var WORDS=[
-    {w:"«Hágase»",r:"Todo comenzó con un «hágase» pequeño: un amigo, una pregunta, un Ave María. La obra de Don Bosco no nació de un programa, sino de un encuentro. Nuestra ruta también se sostiene en gestos pequeños, casi invisibles."},
-    {w:"«se puso en camino»",r:"La fe se hace misión cuando se pone en marcha. Lo recibido este semestre —memoria, coherencia, proyecto, cotidianidad— cobra sentido cuando alguien camina hacia alguien."},
-    {w:"«aprisa»",r:"María no lo dejó para más tarde. A veces el amor se nota en la prontitud: no dejar para enero la visita que puede ser una llamada de diciembre."},
-    {w:"«montaña»",r:"Isabel estaba lejos, en la montaña. Los «Garelli de hoy» también están lejos: solos, migrantes, sin respuestas. Alguien tiene que subir hacia ellos."}
+    {w:"«Hágase»",r:"Todo comenzó con un «hágase» pequeño: un amigo, una pregunta, un Ave María."},
+    {w:"«se puso en camino»",r:"La fe se hace misión cuando se pone en marcha."},
+    {w:"«aprisa»",r:"A veces el amor se nota en la prontitud: no dejar para enero la visita de diciembre."},
+    {w:"«montaña»",r:"Los «Garelli de hoy» también están lejos: solos, migrantes, sin respuestas. Alguien tiene que subir."}
   ];
 
   function buildWords(){
@@ -973,7 +946,7 @@
     updateCard();
   });
 
-  /* Encender la 3ª vela cuando hay gesto escrito */
+  /* Encender vela 3 */
   var gestoWatcher=setInterval(function(){
     if(state.gesto && !state.lit[2]){
       lightCandle(3,"lit-4","next-4");
@@ -1060,7 +1033,7 @@
       ctx.fillText("Pastoral Exalumnal · Federación de Exalumnos Salesianos de Chile",W/2,H-116);
       ctx.fillStyle="#8493AD";
       ctx.font='400 22px "General Sans", Helvetica, sans-serif';
-      ctx.fillText("Camino de Adviento · Diciembre de 2026",W/2,H-80);
+      ctx.fillText("Camino de Adviento",W/2,H-80);
       cb(cv);
     }
 
@@ -1108,7 +1081,7 @@
     if(!cardReady()){ toast("Escribe primero tu compromiso"); return; }
     var name=$("g-name").value.trim()||"—";
     var gesto=$("g-gesto").value.trim()||"—";
-    var txt="🕯️ Todo comenzó con un encuentro\nMi compromiso de Adviento\n\nEsta Navidad, mi «Garelli» es… "+name+"\nMe voy a acercar mediante… "+gesto+"\n\nPastoral Exalumnal · Federación de Exalumnos Salesianos de Chile";
+    var txt="🕯️ Todo comenzó con un encuentro\nMi compromiso de Adviento\n\nEsta Navidad, mi «Garelli» es… "+name+"\nMe voy a acercar mediante… "+gesto+"\n\nPastoral Exalumnal";
     function fallback(){
       try{
         var ta=document.createElement("textarea");
@@ -1140,444 +1113,5 @@
   });
 })();
 </script>
-<script data-pplx-inline-edit>
-(function () {
-  if (window === window.top) return;
-
-  const allowedParentOrigins = ["https://www.perplexity.ai","https://perplexity.ai","https://testing.perplexity.ai","https://staging.perplexity.ai","https://*.preview.i.perplexity.ai","http://perplexity.localhost","http://localhost:1420","http://127.0.0.1:1420","http://localhost:3000","http://127.0.0.1:3000","http://localhost:5173","http://127.0.0.1:5173"];
-  const MAX_FONT_BYTES = 500 * 1024;
-  const MAX_TOTAL_FONT_BYTES = 2 * 1024 * 1024;
-  const DEFAULT_LINE_HEIGHT = 16;
-  let scrollForwarding = false;
-  let scrollRaf = 0;
-  let trustedTopOrigin = null;
-
-  // Allow entries like "https://*.preview.i.perplexity.ai" — the wildcard
-  // matches a single DNS label (no dots), so "https://*.foo" cannot stretch
-  // across multiple labels.
-  function matchesAllowedOrigin(origin) {
-    if (!origin) return false;
-    for (const entry of allowedParentOrigins) {
-      if (!entry.includes("*")) {
-        if (entry === origin) return true;
-        continue;
-      }
-      const pattern = new RegExp(
-        "^" +
-          entry.replace(/[.+?^${}()|[\]\\]/g, "\\$&").replace(/\*/g, "[^.]+") +
-          "$",
-      );
-      if (pattern.test(origin)) return true;
-    }
-    return false;
-  }
-
-  // Trust decision: when the sender is same-origin-visible (event.origin is a
-  // real origin like https://www.perplexity.ai) we trust event.origin directly.
-  // When event.origin is "null" (opaque broker srcdoc), we fall back to the
-  // broker's stamped `parentOrigin` to identify the top window. The fallback
-  // is claim-only — we rely on the browser's native `targetOrigin` enforcement
-  // on the response path (see postToTrustedTop) to ensure replies can't be
-  // delivered to anyone but the actual top window of that claimed origin.
-  function getTrustedParentOrigin(event) {
-    const forwardedParentOrigin =
-      typeof event.data.parentOrigin === "string" ? event.data.parentOrigin : null;
-    const parentOrigin = event.origin === "null" ? forwardedParentOrigin : event.origin;
-    return matchesAllowedOrigin(parentOrigin) ? parentOrigin : null;
-  }
-
-  // All responses go to window.top with targetOrigin = the allowlisted origin.
-  // An attacker that iframes us inside their own null-origin broker can claim
-  // any parentOrigin they like, but the browser will drop the reply whenever
-  // the real top's origin doesn't match — so the screenshot never leaves.
-  function postToTrustedTop(message) {
-    if (!trustedTopOrigin) return;
-    try {
-      window.top.postMessage(message, trustedTopOrigin);
-    } catch (_error) {}
-  }
-
-  const PICK_CAPABILITIES = ["pick"];
-  const PICK_CHAIN_LENGTH = 4;
-  const PICK_MAX_TEXT_CHARS = 120;
-  const PICK_MAX_HTML_CHARS = 300;
-
-  function truncate(value, maxChars) {
-    return value.length > maxChars ? value.slice(0, maxChars - 1) + "…" : value;
-  }
-
-  function isPickableElement(element) {
-    return (
-      element instanceof Element &&
-      element !== document.documentElement &&
-      element !== document.body
-    );
-  }
-
-  function resolvePickTarget(x, y) {
-    if (!Number.isFinite(x) || !Number.isFinite(y)) return null;
-    const element = document.elementFromPoint(x, y);
-    return isPickableElement(element) ? element.closest("svg") || element : null;
-  }
-
-  function pickLabel(element) {
-    if (element.id) return element.localName + "#" + element.id;
-    return [element.localName].concat(Array.from(element.classList).slice(0, 2)).join(".");
-  }
-
-  // Only attributes that help find the element in source. data-* values and URL
-  // query strings or fragments can carry tokens.
-  const PICK_ATTRIBUTES = new Set([
-    "id",
-    "class",
-    "name",
-    "type",
-    "role",
-    "alt",
-    "aria-label",
-    "href",
-    "src",
-  ]);
-
-  function pickAttributeValue(attribute) {
-    return attribute.name === "href" || attribute.name === "src"
-      ? attribute.value.split(/[?#]/)[0]
-      : attribute.value;
-  }
-
-  function describePickElement(element) {
-    const chain = [];
-    for (
-      let current = element;
-      isPickableElement(current) && chain.length < PICK_CHAIN_LENGTH;
-      current = current.parentElement
-    ) {
-      chain.unshift(current);
-    }
-    const attributes = Array.from(element.attributes)
-      .filter((attribute) => PICK_ATTRIBUTES.has(attribute.name))
-      .map((attribute) => ` ${attribute.name}="${pickAttributeValue(attribute).replace(/"/g, "&quot;")}"`)
-      .join("");
-    const text = (element.innerText || element.textContent || "").replace(/\s+/g, " ").trim();
-    return {
-      chain: chain.map(pickLabel),
-      html: truncate(`<${element.localName}${attributes}>`, PICK_MAX_HTML_CHARS),
-      text: text ? truncate(text, PICK_MAX_TEXT_CHARS) : undefined,
-    };
-  }
-
-  // Hover asks once per frame, and innerText on a large section forces layout,
-  // so only the rect is re-read while the pointer stays on the same element.
-  // Clicks ask for fresh details since the page may have changed the element.
-  let lastPick = null;
-
-  function describePickTarget(element, fresh) {
-    if (fresh || lastPick?.element !== element) {
-      lastPick = { element, details: describePickElement(element) };
-    }
-    const rect = element.getBoundingClientRect();
-    return {
-      rect: { x: rect.left, y: rect.top, width: rect.width, height: rect.height },
-      ...lastPick.details,
-    };
-  }
-
-  function inlineAll(original, clone) {
-    if (original.nodeType !== 1 || clone.nodeType !== 1) return;
-
-    try {
-      const computedStyle = getComputedStyle(original);
-      // cssText on a computed style is the serialized declaration in modern
-      // Chromium/Safari — a single read beats enumerating ~400 longhand
-      // properties. Firefox returns "" here, so we fall back on empty.
-      const serialized = computedStyle.cssText;
-      if (serialized) {
-        clone.style.cssText = serialized;
-      } else {
-        const parts = new Array(computedStyle.length);
-        for (let index = 0; index < computedStyle.length; index += 1) {
-          const property = computedStyle[index];
-          parts[index] = `${property}:${computedStyle.getPropertyValue(property)};`;
-        }
-        clone.style.cssText = parts.join("");
-      }
-    } catch (_error) {}
-
-    const originalChildren = original.children;
-    const clonedChildren = clone.children;
-    for (
-      let index = 0;
-      index < originalChildren.length && index < clonedChildren.length;
-      index += 1
-    ) {
-      inlineAll(originalChildren[index], clonedChildren[index]);
-    }
-  }
-
-  function extractFontUrl(srcValue) {
-    const matches = [
-      ...srcValue.matchAll(
-        /url\(["']?([^"')]+)["']?\)(?:\s*format\(["']?([^"')]+)["']?\))?/gi,
-      ),
-    ];
-    if (matches.length === 0) return null;
-    const woff2 = matches.find((m) => m[2] && m[2].toLowerCase().includes("woff2"));
-    if (woff2) return woff2[1];
-    const woff = matches.find((m) => m[2] && m[2].toLowerCase().includes("woff"));
-    if (woff) return woff[1];
-    return matches[0][1];
-  }
-
-  // Cache resolved font URL -> data URI across captures. Fonts on a page
-  // essentially never change, and a batch run emits multiple captures back to
-  // back — without this we'd refetch + re-base64 every time.
-  const fontDataUriCache = new Map();
-  const SRC_DECLARATION_RE = /src\s*:\s*[^;}]+/i;
-
-  async function fetchAsDataUri(url) {
-    if (fontDataUriCache.has(url)) return fontDataUriCache.get(url);
-    let dataUri = null;
-    try {
-      const response = await fetch(url, { mode: "cors", credentials: "omit" });
-      if (response.ok) {
-        const blob = await response.blob();
-        if (blob.size <= MAX_FONT_BYTES) {
-          dataUri = await new Promise((resolve) => {
-            const reader = new FileReader();
-            reader.onloadend = () =>
-              resolve(typeof reader.result === "string" ? reader.result : null);
-            reader.onerror = () => resolve(null);
-            reader.readAsDataURL(blob);
-          });
-        }
-      }
-    } catch (_error) {
-      dataUri = null;
-    }
-    fontDataUriCache.set(url, dataUri);
-    return dataUri;
-  }
-
-  function collectFontFaceRuleTexts() {
-    const rules = [];
-    for (const sheet of document.styleSheets) {
-      let cssRules;
-      try {
-        cssRules = sheet.cssRules;
-      } catch (_error) {
-        continue;
-      }
-      if (!cssRules) continue;
-      for (const rule of cssRules) {
-        const cssText = rule.cssText || "";
-        if (cssText.startsWith("@font-face")) rules.push(cssText);
-      }
-    }
-    return rules;
-  }
-
-  async function buildInlinedFontCss() {
-    const ruleTexts = collectFontFaceRuleTexts();
-    if (ruleTexts.length === 0) return null;
-
-    const resolved = ruleTexts.map((cssText) => {
-      if (!SRC_DECLARATION_RE.test(cssText)) return null;
-      const srcMatch = cssText.match(/src\s*:\s*([^;}]+)[;}]/i);
-      if (!srcMatch) return null;
-      const url = extractFontUrl(srcMatch[1]);
-      if (!url) return null;
-      try {
-        return { cssText, url: new URL(url, document.baseURI).href };
-      } catch (_error) {
-        return null;
-      }
-    });
-
-    const dataUris = await Promise.all(
-      resolved.map((entry) => (entry ? fetchAsDataUri(entry.url) : Promise.resolve(null))),
-    );
-
-    const inlined = [];
-    let totalBytes = 0;
-    for (let index = 0; index < resolved.length; index += 1) {
-      const entry = resolved[index];
-      const dataUri = dataUris[index];
-      if (!entry || !dataUri) continue;
-      const approxBytes = dataUri.length * 0.75;
-      if (totalBytes + approxBytes > MAX_TOTAL_FONT_BYTES) break;
-      totalBytes += approxBytes;
-      inlined.push(entry.cssText.replace(SRC_DECLARATION_RE, `src: url("${dataUri}")`));
-    }
-    return inlined.length > 0 ? inlined.join("\n") : null;
-  }
-
-  function stripExternal(clone) {
-    const images = clone.querySelectorAll("img");
-    for (let index = 0; index < images.length; index += 1) {
-      const src = images[index].getAttribute("src");
-      if (src && !src.startsWith("data:")) images[index].removeAttribute("src");
-    }
-
-    const elements = clone.querySelectorAll("*");
-    for (let index = 0; index < elements.length; index += 1) {
-      const style = elements[index].style.cssText;
-      if (style && style.includes("url(")) {
-        elements[index].style.cssText = style.replace(
-          /url\(["']?(?!data:)[^)"']*["']?\)/gi,
-          "none",
-        );
-      }
-    }
-  }
-
-  function emitScroll() {
-    scrollRaf = 0;
-    if (!scrollForwarding) return;
-    postToTrustedTop({
-      type: "INLINE_EDIT_SCROLL",
-      scrollX: window.scrollX,
-      scrollY: window.scrollY,
-      capabilities: PICK_CAPABILITIES,
-    });
-  }
-
-  window.addEventListener(
-    "scroll",
-    function () {
-      if (!scrollForwarding || scrollRaf) return;
-      scrollRaf = requestAnimationFrame(emitScroll);
-    },
-    { passive: true, capture: true },
-  );
-
-  async function handleCaptureRequest(event) {
-    const requestId = event.data.requestId;
-    const scrollX = window.scrollX;
-    const scrollY = window.scrollY;
-    const width = window.innerWidth;
-    const height = window.innerHeight;
-
-    function postResult(dataUrl) {
-      postToTrustedTop({
-        type: "INLINE_EDIT_SCREENSHOT_RESULT",
-        requestId,
-        dataUrl,
-        scrollX,
-        scrollY,
-      });
-    }
-
-    try {
-      // Wait for any pending web fonts to resolve so both inline metrics and
-      // the @font-face inlining below see the same loaded faces.
-      if (document.fonts && document.fonts.ready) {
-        try {
-          await document.fonts.ready;
-        } catch (_error) {}
-      }
-
-      const clone = document.documentElement.cloneNode(true);
-      inlineAll(document.documentElement, clone);
-
-      const removedNodes = clone.querySelectorAll("script,link[rel=\"stylesheet\"],style");
-      for (let index = 0; index < removedNodes.length; index += 1) {
-        removedNodes[index].remove();
-      }
-
-      stripExternal(clone);
-
-      // Re-embed web fonts as data-URI @font-face rules so the SVG rasterizer
-      // can resolve them — external font URLs aren't fetched during
-      // foreignObject rendering, which would otherwise force a fallback face
-      // and change text metrics.
-      const inlinedFontCss = await buildInlinedFontCss();
-      if (inlinedFontCss) {
-        const styleEl = document.createElement("style");
-        styleEl.textContent = inlinedFontCss;
-        const head = clone.querySelector("head");
-        if (head) head.appendChild(styleEl);
-        else clone.insertBefore(styleEl, clone.firstChild);
-      }
-
-      const html = new XMLSerializer().serializeToString(clone);
-      const svg =
-        `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}">` +
-        '<foreignObject width="100%" height="100%">' +
-        `<div xmlns="http://www.w3.org/1999/xhtml" style="width:${width}px;height:${height}px;overflow:hidden">` +
-        `<div style="position:relative;left:-${scrollX}px;top:-${scrollY}px">` +
-        html +
-        "</div></div></foreignObject></svg>";
-      const svgUrl = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
-      const image = new Image();
-      image.onload = function () {
-        const canvas = document.createElement("canvas");
-        canvas.width = width;
-        canvas.height = height;
-        canvas.getContext("2d").drawImage(image, 0, 0);
-        postResult(canvas.toDataURL("image/png"));
-      };
-      image.onerror = function () {
-        postResult(null);
-      };
-      image.src = svgUrl;
-    } catch (_error) {
-      postResult(null);
-    }
-  }
-
-  window.addEventListener("message", function (event) {
-    if (!event.data) return;
-    // Only accept messages from the direct parent frame. Blocks sibling /
-    // unrelated-window postMessage senders that could otherwise reach us.
-    if (event.source !== window.parent) return;
-
-    const trustedParentOrigin = getTrustedParentOrigin(event);
-    if (!trustedParentOrigin) return;
-    trustedTopOrigin = trustedParentOrigin;
-
-    if (event.data.type === "INLINE_EDIT_PICK") {
-      const element = resolvePickTarget(event.data.x, event.data.y);
-      postToTrustedTop({
-        type: "INLINE_EDIT_PICK_RESULT",
-        seq: event.data.seq,
-        target: element ? describePickTarget(element, event.data.fresh === true) : null,
-      });
-      return;
-    }
-
-    if (event.data.type === "INLINE_EDIT_SCROLL_START") {
-      scrollForwarding = true;
-      emitScroll();
-      return;
-    }
-
-    if (event.data.type === "INLINE_EDIT_SCROLL_STOP") {
-      scrollForwarding = false;
-      if (scrollRaf) cancelAnimationFrame(scrollRaf);
-      scrollRaf = 0;
-      return;
-    }
-
-    if (event.data.type === "INLINE_EDIT_SCROLL_BY") {
-      const { deltaX, deltaY, deltaMode } = event.data;
-      if (!scrollForwarding || !Number.isFinite(deltaX) || !Number.isFinite(deltaY)) return;
-      if (deltaMode !== 0 && deltaMode !== 1 && deltaMode !== 2) return;
-      const lineHeight =
-        parseFloat(getComputedStyle(document.documentElement).lineHeight) || DEFAULT_LINE_HEIGHT;
-      const scaleX = deltaMode === 1 ? lineHeight : deltaMode === 2 ? window.innerWidth : 1;
-      const scaleY = deltaMode === 1 ? lineHeight : deltaMode === 2 ? window.innerHeight : 1;
-      // The selection overlay receives the wheel event instead of this iframe.
-      // Instant scrolling preserves trackpad deltas even on smooth-scroll sites.
-      window.scrollBy({ left: deltaX * scaleX, top: deltaY * scaleY, behavior: "instant" });
-      emitScroll();
-      return;
-    }
-
-    if (event.data.type !== "INLINE_EDIT_CAPTURE_REQUEST") return;
-
-    handleCaptureRequest(event);
-  });
-})();
-
-</script></body>
+</body>
 </html>
